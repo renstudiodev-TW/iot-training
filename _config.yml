@@ -1,0 +1,4 @@
+# 工作日誌與決策簿只放在 repo，不發布到 GitHub Pages
+exclude:
+  - WORKLOG.md
+  - docs
