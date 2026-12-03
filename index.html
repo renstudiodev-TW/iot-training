@@ -849,7 +849,29 @@ p {
   .product-grid { grid-template-columns: 1fr; }
   .scenario-body { grid-template-columns: 1fr; }
   .mesh-viz { grid-template-columns: 1fr; }
+  /* 手機：標題的 <br> 拿掉，改成各段不斷行、段與段之間自然換行 */
+  br.lb { display: none; }
+  .scenario-header { flex-wrap: wrap; padding: 16px 18px; gap: 8px 14px; }
+  /* 標題佔滿一整列，通知標籤換到下一列，避免標題被裁掉或被標籤蓋住 */
+  .scenario-title-wrap { flex: 1 1 calc(100% - 64px); min-width: 0; }
+  .scenario-title-wrap + .notify-badge { margin-left: 54px; }
+  .compare-table th, .compare-table td { padding: 10px 12px; font-size: 14px; }
+  .compare-table th { font-size: 14px; }
+  h3 { font-size: 22px; }
 }
+
+/* ===== 中文斷行（規則：Playbooks/中文斷行規則.md） ===== */
+/* .nw：不可從中間斷開的一小段，只在段與段之間換行 */
+.nw { white-space: nowrap; }
+.tag, .notify-badge, .kicker, .product-tag, .callout-tag { white-space: nowrap; flex-shrink: 0; }
+h1, h2, h3, h4, .callout-title, .scenario-title { text-wrap-style: balance; }
+.scenario-header .notify-badge { flex-shrink: 0; }
+/* 比較表：手機放不下時在框內橫向捲動，不讓儲存格內的字折行 */
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.table-scroll .compare-table { min-width: 100%; }
+.compare-table th, .compare-table td.feature { white-space: nowrap; }
+/* 格線與彈性容器的子元素預設 min-width:auto，不斷行的內容會把整欄撐寬，要允許縮小 */
+.two-col > *, .scenario-col, .scenario-body > *, .mode-grid > *, .compare-cards > *, .product-grid > *, .quiz-grid > *, .mesh-viz > * { min-width: 0; }
 
 /* 列印優化 */
 @media print {
@@ -863,48 +885,48 @@ p {
 
 <!-- ============ 側邊導航 ============ -->
 <aside class="sidebar">
-  <div class="sidebar-brand">智慧居家照護<br>IoT 教學</div>
-  <div class="sidebar-sub">Vistatec · Z-Wave</div>
+  <div data-lb-ok class="sidebar-brand"><span class="nw">智慧居家照護</span> <br class="lb"><span class="nw">IoT 教學</span></div>
+  <div class="sidebar-sub"><span class="nw">Vistatec ·</span> <span class="nw">Z-Wave</span></div>
 
   <div class="nav-section">
     <div class="nav-title">00 / Intro</div>
     <ul class="nav-list">
-      <li><a href="#cover">封面</a></li>
-      <li><a href="#scenarios">10 大情境考題</a></li>
+      <li class="nw"><a href="#cover">封面</a></li>
+      <li class="nw"><a href="#scenarios">10 大情境考題</a></li>
     </ul>
   </div>
 
   <div class="nav-section">
-    <div class="nav-title">01 / 基礎概念</div>
+    <div class="nav-title nw">01 / 基礎概念</div>
     <ul class="nav-list">
-      <li><a href="#gateway">Gateway 主機</a></li>
-      <li><a href="#topology">設備關係</a></li>
+      <li class="nw"><a href="#gateway">Gateway 主機</a></li>
+      <li class="nw"><a href="#topology">設備關係</a></li>
       <li><a href="#mesh">Mesh Network</a></li>
       <li><a href="#zwave-vs-zigbee">Z-Wave vs Zigbee</a></li>
     </ul>
   </div>
 
   <div class="nav-section">
-    <div class="nav-title">02 / 重要觀念</div>
+    <div class="nav-title nw">02 / 重要觀念</div>
     <ul class="nav-list">
-      <li><a href="#security-modes">安防三模式</a></li>
-      <li><a href="#security-vs-auto">安防 ≠ 自動化</a></li>
-      <li><a href="#push-vs-bell">推播 vs 情境鈴</a></li>
-      <li><a href="#settings-detail">設備設定細節</a></li>
+      <li class="nw"><a href="#security-modes">安防三模式</a></li>
+      <li class="nw"><a href="#security-vs-auto">安防 ≠ 自動化</a></li>
+      <li class="nw"><a href="#push-vs-bell">推播 vs 情境鈴</a></li>
+      <li class="nw"><a href="#settings-detail">設備設定細節</a></li>
     </ul>
   </div>
 
   <div class="nav-section">
-    <div class="nav-title">03 / 產品介紹</div>
+    <div class="nav-title nw">03 / 產品介紹</div>
     <ul class="nav-list">
-      <li><a href="#products">Z-Wave 設備清單</a></li>
+      <li class="nw"><a href="#products">Z-Wave 設備清單</a></li>
     </ul>
   </div>
 
   <div class="nav-section">
-    <div class="nav-title">04 / 情境解答</div>
+    <div class="nav-title nw">04 / 情境解答</div>
     <ul class="nav-list">
-      <li><a href="#answers">10 大情境配置</a></li>
+      <li class="nw"><a href="#answers">10 大情境配置</a></li>
     </ul>
   </div>
 </aside>
@@ -914,11 +936,11 @@ p {
 
   <!-- ===== 封面 ===== -->
   <section id="cover" class="cover">
-    <div class="cover-meta">Lecture · 2026 · IoT for Elder Care</div>
-    <h1>智慧居家<br>照護 <span class="accent">IoT</span><br>教學筆記</h1>
+    <div class="cover-meta"><span class="nw">Lecture ·</span> <span class="nw">2026 ·</span> <span class="nw">IoT for Elder Care</span></div>
+    <h1 data-lb-ok><span class="nw">智慧居家</span><br class="lb"><span class="nw">照護 <span class="accent">IoT</span></span> <br class="lb"><span class="nw">教學筆記</span></h1>
     <p class="lead">
-      用磊星科技 Z-Wave 系統打造一套會主動守護長輩的家。<br>
-      從 Gateway 到 Mesh，從安防模式到情境鈴，一次講清楚。
+      <span class="nw">用磊星科技</span> <span class="nw">Z-Wave 系統打造</span><span class="nw">一套會主動</span><span class="nw">守護長輩的家。</span><br>
+      <span class="nw">從</span> <span class="nw">Gateway 到</span> <span class="nw">Mesh，</span><span class="nw">從安防模式到情境鈴，</span><span class="nw">一次講清楚。</span>
     </p>
     <div class="cover-tags">
       <span class="tag">Z-Wave</span>
@@ -930,117 +952,117 @@ p {
 
   <!-- ===== 8 大情境考題 ===== -->
   <section id="scenarios">
-    <div class="section-num">00 / 課前考題 — Pre-Class Quiz</div>
-    <h2>十個你必須能<br>立刻拆解的情境</h2>
+    <div class="section-num"><span class="nw">00 / 課前考題 —</span> Pre-Class Quiz</div>
+    <h2 data-lb-ok><span class="nw">十個你必須能</span><br class="lb"><span class="nw">立刻拆解的情境</span></h2>
     <div class="divider"></div>
     <p class="lead">
-      請先看過下面這 10 題。等你看完整份教材後，回到「情境解答」章節
-      —— 你應該能說出每個情境用了哪些設備、走推播還是情境鈴、是不是要綁安防模式。
+      <span class="nw">請先看過下面這</span> <span class="nw">10 題。等你看完整份教材後，</span><span class="nw">回到「情境解答」章節</span>
+     <span class="nw"> —— 你應該能</span><span class="nw">說出每個</span><span class="nw">情境用了</span><span class="nw">哪些設備、</span><span class="nw">走推播還是情境鈴、</span><span class="nw">是不是要綁安防模式。</span>
     </p>
 
     <div class="quiz-grid">
       <div class="quiz-card">
         <div class="quiz-num">01</div>
-        <div class="quiz-tag">客廳 · 自動化</div>
-        <div class="quiz-text">長輩到客廳 → 自動開電扇</div>
-        <div class="quiz-devices"><strong>線索：</strong>存在感應器 + 智慧插座</div>
+        <div class="quiz-tag nw">客廳 · 自動化</div>
+        <div class="quiz-text nw">長輩到客廳 → 自動開電扇</div>
+        <div class="quiz-devices nw"><strong>線索：</strong>存在感應器 + 智慧插座</div>
       </div>
 
       <div class="quiz-card">
         <div class="quiz-num">02</div>
-        <div class="quiz-tag">客廳 · 自動化</div>
-        <div class="quiz-text">長輩離開客廳 → 自動關電扇</div>
-        <div class="quiz-devices"><strong>線索：</strong>存在感應器（久離）+ 智慧插座</div>
+        <div class="quiz-tag nw">客廳 · 自動化</div>
+        <div class="quiz-text nw">長輩離開客廳 → 自動關電扇</div>
+        <div class="quiz-devices"><strong class="nw">線索：</strong><span class="nw">存在感應器（久離）+</span> <span class="nw">智慧插座</span></div>
       </div>
 
       <div class="quiz-card">
         <div class="quiz-num">03</div>
-        <div class="quiz-tag">廚房 · 提醒</div>
-        <div class="quiz-text">長輩進入廚房 → 播放情境鈴</div>
-        <div class="quiz-devices"><strong>線索：</strong>四合一感測器 + 情境鈴</div>
+        <div class="quiz-tag nw">廚房 · 提醒</div>
+        <div class="quiz-text nw">長輩進入廚房 → 播放情境鈴</div>
+        <div class="quiz-devices nw"><strong>線索：</strong>四合一感測器 + 情境鈴</div>
       </div>
 
       <div class="quiz-card">
         <div class="quiz-num">04</div>
-        <div class="quiz-tag">浴室 · 警報</div>
-        <div class="quiz-text">浴室淹水 → 播放情境鈴</div>
-        <div class="quiz-devices"><strong>線索：</strong>漏水偵測器 + 情境鈴</div>
+        <div class="quiz-tag nw">浴室 · 警報</div>
+        <div class="quiz-text nw">浴室淹水 → 播放情境鈴</div>
+        <div class="quiz-devices nw"><strong>線索：</strong>漏水偵測器 + 情境鈴</div>
       </div>
 
       <div class="quiz-card">
         <div class="quiz-num">05</div>
-        <div class="quiz-tag">門窗 · 提醒</div>
-        <div class="quiz-text">大門 / 櫥櫃打開 → 播放情境鈴</div>
-        <div class="quiz-devices"><strong>線索：</strong>門窗感應器 + 情境鈴</div>
+        <div class="quiz-tag nw">門窗 · 提醒</div>
+        <div class="quiz-text"><span class="nw">大門 /</span> <span class="nw">櫥櫃打開 →</span> <span class="nw">播放情境鈴</span></div>
+        <div class="quiz-devices nw"><strong>線索：</strong>門窗感應器 + 情境鈴</div>
       </div>
 
       <div class="quiz-card">
         <div class="quiz-num">06</div>
-        <div class="quiz-tag">浴廁 · 風險預警</div>
-        <div class="quiz-text">長輩在浴廁停留太久 → 播放情境鈴</div>
-        <div class="quiz-devices"><strong>線索：</strong>存在感應器（久留）+ 情境鈴</div>
+        <div class="quiz-tag nw">浴廁 · 風險預警</div>
+        <div class="quiz-text"><span class="nw">長輩在浴廁停留太久 →</span> <span class="nw">播放情境鈴</span></div>
+        <div class="quiz-devices"><strong class="nw">線索：</strong><span class="nw">存在感應器（久留）+</span> <span class="nw">情境鈴</span></div>
       </div>
 
       <div class="quiz-card">
         <div class="quiz-num">07</div>
-        <div class="quiz-tag">樓層 · 走失預警</div>
-        <div class="quiz-text">長輩離開特定樓層 → 播放情境鈴</div>
-        <div class="quiz-devices"><strong>線索：</strong>二合一到達感測器（離開）+ 情境鈴</div>
+        <div class="quiz-tag nw">樓層 · 走失預警</div>
+        <div class="quiz-text nw">長輩離開特定樓層 → 播放情境鈴</div>
+        <div class="quiz-devices"><strong class="nw">線索：</strong><span class="nw">二合一到達感測器（離開）+</span> <span class="nw">情境鈴</span></div>
       </div>
 
       <div class="quiz-card">
         <div class="quiz-num">08</div>
-        <div class="quiz-tag">求助 · 通知</div>
-        <div class="quiz-text">長輩按鈕呼叫外勞 → 播放情境鈴</div>
-        <div class="quiz-devices"><strong>線索：</strong>二合一到達感測器（按鈕）+ 情境鈴</div>
+        <div class="quiz-tag nw">求助 · 通知</div>
+        <div class="quiz-text nw">長輩按鈕呼叫外勞 → 播放情境鈴</div>
+        <div class="quiz-devices"><strong class="nw">線索：</strong><span class="nw">二合一到達感測器（按鈕）+</span> <span class="nw">情境鈴</span></div>
       </div>
 
       <div class="quiz-card">
         <div class="quiz-num">09</div>
-        <div class="quiz-tag">廁所 · 求救</div>
-        <div class="quiz-text">長輩在馬桶旁求救按鈕 → 播放情境鈴</div>
-        <div class="quiz-devices"><strong>線索：</strong>緊急求助鈴（壁掛低位）+ 情境鈴</div>
+        <div class="quiz-tag nw">廁所 · 求救</div>
+        <div class="quiz-text"><span class="nw">長輩在馬桶旁</span><span class="nw">求救按鈕 →</span> <span class="nw">播放情境鈴</span></div>
+        <div class="quiz-devices"><strong class="nw">線索：</strong><span class="nw">緊急求助鈴（壁掛低位）+</span> <span class="nw">情境鈴</span></div>
       </div>
 
       <div class="quiz-card">
         <div class="quiz-num">10</div>
-        <div class="quiz-tag">門 · 提早預警</div>
-        <div class="quiz-text">大門玻璃 / 冰箱被「嘗試打開」 → 播放情境鈴</div>
-        <div class="quiz-devices"><strong>線索：</strong>震動感測器 + 情境鈴</div>
+        <div class="quiz-tag nw">門 · 提早預警</div>
+        <div class="quiz-text"><span class="nw">大門玻璃 /</span> <span class="nw">冰箱被「嘗試打開」 →</span> <span class="nw">播放情境鈴</span></div>
+        <div class="quiz-devices nw"><strong>線索：</strong>震動感測器 + 情境鈴</div>
       </div>
     </div>
 
     <div class="callout" style="margin-top: 40px;">
       <div class="callout-tag">⚡ Self-Check</div>
-      <div class="callout-title">看完教材後，你應該能回答這三個問題</div>
-      <p>① 為什麼大部分情境用「情境鈴」而不是「推播」？</p>
-      <p>② 上面這 10 個情境，哪幾個應該綁進「安防模式」？哪幾個是純自動化？</p>
-      <p>③ 如果長輩家是兩層樓的透天，Z-Wave 訊號要怎麼覆蓋？</p>
+      <div class="callout-title"><span class="nw">看完教材後，</span><span class="nw">你應該能</span><span class="nw">回答這三個問題</span></div>
+      <p><span class="nw">① 為什麼大部分</span><span class="nw">情境用「情境鈴」</span><span class="nw">而不是「推播」？</span></p>
+      <p><span class="nw">② 上面這</span> <span class="nw">10 個情境，</span><span class="nw">哪幾個應該綁進「安防模式」？</span><span class="nw">哪幾個是純自動化？</span></p>
+      <p><span class="nw">③ 如果長輩家是</span><span class="nw">兩層樓的透天，</span><span class="nw">Z-Wave</span> <span class="nw">訊號要怎麼覆蓋？</span></p>
     </div>
   </section>
 
   <!-- ===== Gateway 主機 ===== -->
   <section id="gateway">
-    <div class="section-num">01.1 / Gateway — 整套系統的大腦</div>
-    <h2>什麼是<br>Gateway 主機？</h2>
+    <div class="section-num">01.1 / Gateway — <span class="nw">整套系統的大腦</span></div>
+    <h2 data-lb-ok><span class="nw">什麼是</span> <br class="lb"><span class="nw">Gateway 主機？</span></h2>
     <div class="divider"></div>
 
     <div class="two-col">
       <div>
-        <p class="lead">Gateway（智慧主機）是整套系統的<strong style="color: var(--ink); font-weight: 700;">指揮中心</strong>。所有感測器與控制器都不是直接互通，而是先連到主機，由主機統一決策。</p>
+        <p class="lead"><span class="nw">Gateway（智慧主機）是</span><span class="nw">整套系統的</span><strong class="nw" style="color: var(--ink); font-weight: 700;">指揮中心</strong>。<span class="nw">所有感測器與</span><span class="nw">控制器都不是</span><span class="nw">直接互通，</span><span class="nw">而是先連到主機，</span><span class="nw">由主機統一決策。</span></p>
 
-        <h3 style="margin-top: 24px;">主機的三個角色</h3>
+        <h3 class="nw" style="margin-top: 24px;">主機的三個角色</h3>
         <div class="concept-card" style="margin-bottom: 14px;">
-          <div class="kicker">① 翻譯員</div>
-          <p style="margin: 0;">把 Z-Wave 無線訊號翻譯成 APP / 雲端能懂的資料。</p>
+          <div class="kicker nw">① 翻譯員</div>
+          <p style="margin: 0;"><span class="nw">把 Z-Wave</span> <span class="nw">無線訊號翻譯成</span> <span class="nw">APP / 雲端能懂的資料。</span></p>
         </div>
         <div class="concept-card" style="margin-bottom: 14px;">
-          <div class="kicker">② 邏輯腦</div>
-          <p style="margin: 0;">執行你寫的自動化規則：<em>如果 A 發生 → 就讓 B 動作</em>。</p>
+          <div class="kicker nw">② 邏輯腦</div>
+          <p style="margin: 0;"><span class="nw">執行你寫的</span><span class="nw">自動化規則：</span><em><span class="nw">如果</span> <span class="nw">A 發生 →</span> <span class="nw">就讓</span> <span class="nw">B 動作</span></em>。</p>
         </div>
         <div class="concept-card">
-          <div class="kicker">③ 守門員</div>
-          <p style="margin: 0;">管理安防模式、決定該不該推播給遠端使用者。</p>
+          <div class="kicker nw">③ 守門員</div>
+          <p style="margin: 0;"><span class="nw">管理安防模式、</span><span class="nw">決定該不該推播給</span><span class="nw">遠端使用者。</span></p>
         </div>
       </div>
 
@@ -1051,29 +1073,29 @@ p {
                loading="lazy">
         </div>
         <div style="padding: 20px 0; font-size: 14px; color: var(--ink-faint); font-family: 'JetBrains Mono', monospace;">
-          MODEL · MINI GATEWAY<br>
-          PROTOCOL · Z-WAVE<br>
-          POWER · TYPE-C 5V<br>
-          RANGE · ~30M
+          <span class="nw">MODEL ·</span> <span class="nw">MINI GATEWAY</span><br>
+          <span class="nw">PROTOCOL ·</span> <span class="nw">Z-WAVE</span><br>
+          <span class="nw">POWER ·</span> <span class="nw">TYPE-C 5V</span><br>
+          <span class="nw">RANGE ·</span> <span class="nw">~30M</span>
         </div>
       </div>
     </div>
 
     <div class="callout warn" style="margin-top: 40px;">
-      <div class="callout-tag">⚠ 關鍵觀念</div>
-      <div class="callout-title">沒有 Gateway，所有 Z-Wave 設備都是「孤兒」</div>
-      <p>Z-Wave 設備之間不會自己對話。<strong>感應器偵測到事情 → 一定要透過主機 → 才能去命令插座或情境鈴</strong>。所以主機是必備品，不是可選配。</p>
-      <p>磊星的主機支援「無網路狀態下仍可透過內網（Z-Wave）持續運作」—— 這代表斷網時，<strong>本地自動化還能跑</strong>，只是遠端推播會收不到。</p>
+      <div class="callout-tag nw">⚠ 關鍵觀念</div>
+      <div class="callout-title"><span class="nw">沒有</span> <span class="nw">Gateway，所有</span> <span class="nw">Z-Wave 設備都是「孤兒」</span></div>
+      <p><span class="nw">Z-Wave 設備之間</span><span class="nw">不會自己對話。</span><strong><span class="nw">感應器偵測到事情 →</span> <span class="nw">一定要透過主機 →</span> <span class="nw">才能去命令</span><span class="nw">插座或情境鈴</span></strong>。<span class="nw">所以主機是必備品，</span><span class="nw">不是可選配。</span></p>
+      <p><span class="nw">磊星的主機</span><span class="nw">支援「無網路</span><span class="nw">狀態下仍可</span><span class="nw">透過內網（Z-Wave）</span><span class="nw">持續運作」——</span> <span class="nw">這代表斷網時，</span><strong class="nw">本地自動化還能跑</strong>，<span class="nw">只是遠端推播</span><span class="nw">會收不到。</span></p>
     </div>
   </section>
 
   <!-- ===== 設備關係 ===== -->
   <section id="topology">
-    <div class="section-num">01.2 / Topology — 設備拓撲</div>
-    <h2>主機 ↔ 末端設備<br>的關係</h2>
+    <div class="section-num">01.2 / Topology — <span class="nw">設備拓撲</span></div>
+    <h2 data-lb-ok><span class="nw">主機 ↔ 末端設備</span><br class="lb"><span class="nw">的關係</span></h2>
     <div class="divider"></div>
 
-    <p class="lead">整個 Z-Wave 網路只有兩種角色：一個 <strong style="color: var(--ink); font-weight: 700;">Controller（主機）</strong>，多個 <strong style="color: var(--ink); font-weight: 700;">End Device（末端設備）</strong>。</p>
+    <p class="lead"><span class="nw">整個 Z-Wave</span> <span class="nw">網路只有兩種角色：一個</span> <strong class="nw" style="color: var(--ink); font-weight: 700;">Controller（主機）</strong>，<span class="nw">多個</span> <strong style="color: var(--ink); font-weight: 700;">End <span class="nw">Device（末端設備）</span></strong>。</p>
 
     <div class="mesh-viz" style="margin-top: 32px;">
       <svg class="mesh-svg" viewBox="0 0 500 380" xmlns="http://www.w3.org/2000/svg">
@@ -1109,29 +1131,29 @@ p {
       </svg>
 
       <div>
-        <h3>星狀拓撲？不全然</h3>
-        <p>初看像「星狀」結構：所有末端設備都連到主機。<strong>但實際上 Z-Wave 是 Mesh 網路</strong>—— 末端設備之間也會互相轉送訊號（下一節詳解）。</p>
+        <h3 class="nw">星狀拓撲？不全然</h3>
+        <p><span class="nw">初看像「星狀」結構：</span><span class="nw">所有末端設備都連到主機。</span><strong><span class="nw">但實際上</span> <span class="nw">Z-Wave 是</span> <span class="nw">Mesh 網路</span></strong>—— <span class="nw">末端設備</span><span class="nw">之間也會</span><span class="nw">互相轉送</span><span class="nw">訊號（下一節詳解）。</span></p>
 
-        <h4 style="margin-top: 20px; color: var(--accent);">一個主機，幾個末端？</h4>
-        <p style="font-size: 15px;">理論上一個 Z-Wave 主機可掛上 200+ 個末端設備，但實務上居家照護案場通常 8～30 顆就很夠用。</p>
+        <h4 class="nw" style="margin-top: 20px; color: var(--accent);">一個主機，幾個末端？</h4>
+        <p style="font-size: 15px;"><span class="nw">理論上一個</span> <span class="nw">Z-Wave 主機可掛上</span> <span class="nw">200+ 個末端設備，</span><span class="nw">但實務上</span><span class="nw">居家照護案場通常</span> <span class="nw">8～30 顆就很夠用。</span></p>
       </div>
     </div>
   </section>
 
   <!-- ===== Mesh Network ===== -->
   <section id="mesh">
-    <div class="section-num">01.3 / Mesh — 互相幫忙傳訊號</div>
-    <h2>Mesh Network<br>網狀網路</h2>
+    <div class="section-num">01.3 / <span class="nw">Mesh — 互相幫忙傳訊號</span></div>
+    <h2 data-lb-ok><span class="nw">Mesh Network</span> <br class="lb"><span class="nw">網狀網路</span></h2>
     <div class="divider"></div>
 
-    <p class="lead">如果只是「主機對所有設備」的星狀結構，那一台磊星主機只能涵蓋約 <strong>30 公尺</strong>。<br>但實際透天厝、長型店面常常超過這個距離 —— 怎麼辦？</p>
+    <p class="lead"><span class="nw">如果只是「主機對所有設備」的</span><span class="nw">星狀結構，</span><span class="nw">那一台磊星</span><span class="nw">主機只能涵蓋約</span> <strong class="nw">30 公尺</strong>。<br><span class="nw">但實際透天厝、</span><span class="nw">長型店面</span><span class="nw">常常超過</span><span class="nw">這個距離 ——</span> <span class="nw">怎麼辦？</span></p>
 
     <div class="two-col" style="margin-top: 24px;">
       <div class="concept-card highlight">
-        <div class="kicker">解法</div>
-        <h3>讓有插電的設備充當「中繼站」</h3>
-        <p>Z-Wave 網路裡，<strong>插電供電的設備（智慧插座、警報器）會自動成為訊號中繼點</strong>。當主機要傳訊號給很遠的感測器時，會先傳到中間的插座，再由插座轉送過去。</p>
-        <p>這就是 Mesh —— 每個節點都能轉發，整張網會「自我癒合」，某條路徑斷了會自動找新路徑。</p>
+        <div class="kicker nw">解法</div>
+        <h3 class="nw">讓有插電的設備充當「中繼站」</h3>
+        <p><span class="nw">Z-Wave 網路裡，</span><strong><span class="nw">插電供電的</span><span class="nw">設備（智慧插座、</span><span class="nw">警報器）會</span><span class="nw">自動成為</span><span class="nw">訊號中繼點</span></strong>。<span class="nw">當主機要</span><span class="nw">傳訊號給很遠的感測器時，</span><span class="nw">會先傳到中間的插座，</span><span class="nw">再由插座轉送過去。</span></p>
+        <p><span class="nw">這就是 Mesh ——</span> <span class="nw">每個節點都能轉發，</span><span class="nw">整張網會「自我癒合」，</span><span class="nw">某條路徑</span><span class="nw">斷了會自動找新路徑。</span></p>
       </div>
 
       <div>
@@ -1169,185 +1191,185 @@ p {
     </div>
 
     <div class="callout">
-      <div class="callout-tag">💡 設計建議</div>
-      <div class="callout-title">長距離安裝時，先「埋」幾顆智慧插座當骨幹</div>
-      <p>遇到透天厝、長型公寓、獨棟豪宅這種訊號要跨樓層、跨牆面的場合：</p>
-      <p>① 主機放中央位置 → ② 沿著走道、轉角放<strong>有插電的智慧插座或警報器</strong> → ③ 再加裝末端電池型感測器。</p>
-      <p style="color: var(--ink-faint); font-size: 14px; margin-top: 8px;">⚠ 純電池供電的感測器（如門窗、漏水）為了省電通常<em>不擔任中繼</em>，所以骨幹節點必須是有電源的設備。</p>
+      <div class="callout-tag nw">💡 設計建議</div>
+      <div class="callout-title"><span class="nw">長距離安裝時，</span><span class="nw">先「埋」幾顆</span><span class="nw">智慧插座當骨幹</span></div>
+      <p><span class="nw">遇到透天厝、</span><span class="nw">長型公寓、</span><span class="nw">獨棟豪宅</span><span class="nw">這種訊號要跨樓層、</span><span class="nw">跨牆面的場合：</span></p>
+      <p><span class="nw">① 主機放中央位置 →</span> <span class="nw">② 沿著走道、</span><span class="nw">轉角放</span><strong class="nw">有插電的智慧插座或警報器</strong> → <span class="nw">③ 再加裝末端</span><span class="nw">電池型感測器。</span></p>
+      <p style="color: var(--ink-faint); font-size: 14px; margin-top: 8px;">⚠ <span class="nw">純電池供電的感測器（如門窗、</span><span class="nw">漏水）為了省電通常</span><em class="nw">不擔任中繼</em>，<span class="nw">所以骨幹</span><span class="nw">節點必須</span><span class="nw">是有電源的設備。</span></p>
     </div>
   </section>
 
   <!-- ===== Z-Wave vs Zigbee ===== -->
   <section id="zwave-vs-zigbee">
-    <div class="section-num">01.4 / Protocol — 為什麼選 Z-Wave</div>
-    <h2>Z-Wave 與 Zigbee<br>的差別</h2>
+    <div class="section-num">01.4 / Protocol — <span class="nw">為什麼選 Z-Wave</span></div>
+    <h2 data-lb-ok><span class="nw">Z-Wave 與 Zigbee</span> <br class="lb"><span class="nw">的差別</span></h2>
     <div class="divider"></div>
 
-    <p class="lead">兩個都是 IoT 主流的 Mesh 無線協定。要回答客戶「為什麼不用 Zigbee？」<br>記住這張表的差別就夠了。</p>
+    <p class="lead"><span class="nw">兩個都是</span> <span class="nw">IoT 主流的</span> <span class="nw">Mesh 無線協定。</span><span class="nw">要回答客戶「為什麼不用</span> Zigbee？」<br><span class="nw">記住這張表的</span><span class="nw">差別就夠了。</span></p>
 
-    <table class="compare-table">
+    <div class="table-scroll"><table class="compare-table">
       <thead>
         <tr>
-          <th style="width: 22%;">比較項目</th>
+          <th class="nw" style="width: 22%;">比較項目</th>
           <th class="accent-head">Z-Wave</th>
           <th>Zigbee</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td class="feature">使用頻段</td>
-          <td class="win">Sub-1GHz（台灣 922 MHz）<br>頻段乾淨、少干擾</td>
-          <td>2.4 GHz（與 WiFi、藍牙同頻）<br>容易互相干擾</td>
+          <td class="feature nw">使用頻段</td>
+          <td class="win"><span class="nw">Sub-1GHz（台灣</span> 922 MHz）<br><span class="nw">頻段乾淨、</span><span class="nw">少干擾</span></td>
+          <td><span class="nw">2.4 GHz（與</span> <span class="nw">WiFi、</span><span class="nw">藍牙同頻）</span><br><span class="nw">容易互相干擾</span></td>
         </tr>
         <tr>
-          <td class="feature">穿透力</td>
-          <td class="win">較強，低頻訊號能穿牆</td>
-          <td>較弱，高頻容易被牆壁衰減</td>
+          <td class="feature nw">穿透力</td>
+          <td class="win nw">較強，低頻訊號能穿牆</td>
+          <td class="nw">較弱，高頻容易被牆壁衰減</td>
         </tr>
         <tr>
-          <td class="feature">傳輸距離</td>
-          <td class="win">單跳約 30～40 公尺</td>
-          <td>單跳約 10～20 公尺</td>
+          <td class="feature nw">傳輸距離</td>
+          <td class="win nw">單跳約 30～40 公尺</td>
+          <td class="nw">單跳約 10～20 公尺</td>
         </tr>
         <tr>
-          <td class="feature">設備相容性</td>
-          <td class="win">由 Z-Wave Alliance 統一認證，<br>跨品牌相容性高</td>
-          <td>規範較鬆，跨品牌常需要橋接</td>
+          <td class="feature nw">設備相容性</td>
+          <td class="win"><span class="nw">由 Z-Wave</span> <span class="nw">Alliance 統一認證，</span><br><span class="nw">跨品牌相容性高</span></td>
+          <td class="nw">規範較鬆，跨品牌常需要橋接</td>
         </tr>
         <tr>
-          <td class="feature">最大節點數</td>
-          <td>單一網路 232 個</td>
-          <td class="win">理論上更多（65000+）</td>
+          <td class="feature nw">最大節點數</td>
+          <td class="nw">單一網路 232 個</td>
+          <td class="win nw">理論上更多（65000+）</td>
         </tr>
         <tr>
-          <td class="feature">適用場景</td>
-          <td class="win"><strong>住宅、長照、安防</strong><br>節點數量中等、要求穩定</td>
-          <td>大型樓宇、感測網、工業</td>
+          <td class="feature nw">適用場景</td>
+          <td class="win"><strong class="nw">住宅、長照、安防</strong><br><span class="nw">節點數量中等、</span><span class="nw">要求穩定</span></td>
+          <td class="nw">大型樓宇、感測網、工業</td>
         </tr>
       </tbody>
-    </table>
+    </table></div>
 
     <div class="callout">
-      <div class="callout-tag">✓ 我們選 Z-Wave 的理由</div>
-      <div class="callout-title">居家照護要的是「穩」，不是「多」</div>
-      <p><strong>① 不和 WiFi 打架：</strong>922 MHz 不會被家中的 WiFi、藍牙耳機、微波爐干擾。長輩家裡訊號擁擠時這點尤其重要。</p>
-      <p><strong>② 穿牆能力強：</strong>透天厝、有實牆隔間的房子用 Z-Wave 訊號比較穩。</p>
-      <p><strong>③ 跨品牌可整合：</strong>Z-Wave Alliance 強制認證，磊星主機未來能接其他 Z-Wave 廠商的設備。</p>
-      <p><strong>④ 成熟用於安防：</strong>歐美的智慧鎖、保全系統大量使用 Z-Wave，協定本身對「即時、可靠」的訊息傳遞最佳化。</p>
+      <div class="callout-tag nw">✓ 我們選 Z-Wave 的理由</div>
+      <div class="callout-title nw">居家照護要的是「穩」，不是「多」</div>
+      <p><strong class="nw">① 不和 WiFi 打架：</strong><span class="nw">922 MHz 不會被家中的</span> <span class="nw">WiFi、</span><span class="nw">藍牙耳機、</span><span class="nw">微波爐干擾。</span><span class="nw">長輩家裡</span><span class="nw">訊號擁擠時</span><span class="nw">這點尤其重要。</span></p>
+      <p><strong class="nw">② 穿牆能力強：</strong><span class="nw">透天厝、</span><span class="nw">有實牆隔間的房子用</span> <span class="nw">Z-Wave 訊號比較穩。</span></p>
+      <p><strong class="nw">③ 跨品牌可整合：</strong>Z-Wave <span class="nw">Alliance 強制認證，</span><span class="nw">磊星主機</span><span class="nw">未來能接其他</span> <span class="nw">Z-Wave 廠商的設備。</span></p>
+      <p><strong class="nw">④ 成熟用於安防：</strong><span class="nw">歐美的智慧鎖、</span><span class="nw">保全系統大量使用</span> <span class="nw">Z-Wave，</span><span class="nw">協定本身對「即時、</span><span class="nw">可靠」的訊息</span><span class="nw">傳遞最佳化。</span></p>
     </div>
   </section>
 
   <!-- ===== 安防三模式 ===== -->
   <section id="security-modes">
-    <div class="section-num">02.1 / Security Modes — 三種安防模式</div>
-    <h2>居家警戒 / 外出警戒<br>解除警戒</h2>
+    <div class="section-num">02.1 / Security <span class="nw">Modes — 三種安防模式</span></div>
+    <h2 data-lb-ok><span class="nw">居家警戒 / 外出警戒</span><br class="lb"><span class="nw">解除警戒</span></h2>
     <div class="divider"></div>
 
-    <p class="lead">磊星 APP 內有三種「安防模式」可以切換。每種模式控制的是<strong style="color: var(--ink); font-weight: 700;">「哪些感測器要被監控」</strong>。
-    這跟自動化不是同一件事 —— 等等會詳細說。</p>
+    <p class="lead"><span class="nw">磊星</span> <span class="nw">APP 內有三種「安防模式」</span><span class="nw">可以切換。</span><span class="nw">每種模式控制的是</span><strong class="nw" style="color: var(--ink); font-weight: 700;">「哪些感測器要被監控」</strong>。
+    <span class="nw">這跟自動化</span><span class="nw">不是同一件事 ——</span> <span class="nw">等等會詳細說。</span></p>
 
     <div class="mode-grid">
       <div class="mode-card home">
         <div class="mode-icon">🏠</div>
-        <div class="mode-title">居家警戒</div>
+        <div class="mode-title nw">居家警戒</div>
         <div class="mode-en">Home / Stay</div>
-        <p class="mode-desc">人在家裡，但希望部分感測器仍保持警戒狀態（例如大門、窗戶、煙霧、漏水）。</p>
+        <p class="mode-desc"><span class="nw">人在家裡，</span><span class="nw">但希望部分感測器仍</span><span class="nw">保持警戒</span><span class="nw">狀態（例如大門、窗戶、煙霧、漏水）。</span></p>
         <div class="mode-feature">
-          ✓ 可針對<strong>特定項目</strong>開啟警戒<br>
-          ✗ 不會誤觸自家走動
+          <span class="nw">✓ 可針對</span><strong class="nw">特定項目</strong><span class="nw">開啟警戒</span><br>
+          <span class="nw">✗ 不會誤觸自家走動</span>
         </div>
       </div>
 
       <div class="mode-card away">
         <div class="mode-icon">🚪</div>
-        <div class="mode-title">外出警戒</div>
+        <div class="mode-title nw">外出警戒</div>
         <div class="mode-en">Away</div>
-        <p class="mode-desc">全家人都出門，所有安防項目進入最高警戒狀態。任何異常都會觸發推播。</p>
+        <p class="mode-desc"><span class="nw">全家人都出門，</span><span class="nw">所有安防</span><span class="nw">項目進入</span><span class="nw">最高警戒狀態。</span><span class="nw">任何異常</span><span class="nw">都會觸發推播。</span></p>
         <div class="mode-feature">
-          ✓ <strong>全部項目</strong>啟動警戒<br>
-          ✓ 防盜、防侵入、防意外
+          ✓ <strong class="nw">全部項目</strong><span class="nw">啟動警戒</span><br>
+          <span class="nw">✓ 防盜、防侵入、</span><span class="nw">防意外</span>
         </div>
       </div>
 
       <div class="mode-card disarm">
         <div class="mode-icon">🌙</div>
-        <div class="mode-title">解除警戒</div>
+        <div class="mode-title nw">解除警戒</div>
         <div class="mode-en">Disarmed</div>
-        <p class="mode-desc">關閉所有安防警戒，避免推播打擾。但<strong>自動化規則仍然會運作</strong>。</p>
+        <p class="mode-desc"><span class="nw">關閉所有安防警戒，</span><span class="nw">避免推播打擾。但</span><strong class="nw">自動化規則仍然會運作</strong>。</p>
         <div class="mode-feature">
-          ✗ <strong>全部項目</strong>關閉警戒<br>
-          ✓ 自動化照常運作
+          ✗ <strong class="nw">全部項目</strong><span class="nw">關閉警戒</span><br>
+          <span class="nw">✓ 自動化照常運作</span>
         </div>
       </div>
     </div>
 
     <div class="callout" style="margin-top: 40px;">
-      <div class="callout-tag">🎯 重點記憶</div>
-      <div class="callout-title">三模式的差別只在「警戒哪些項目」</div>
-      <p><strong>居家 = 部分警戒</strong>（自選項目，例如只警戒門窗，不警戒紅外線感應）</p>
-      <p><strong>外出 = 全部警戒</strong>（所有項目都會推播通知）</p>
-      <p><strong>解除 = 全部關閉</strong>（不會發送安防推播）</p>
-      <p style="color: var(--ink-faint); margin-top: 12px; font-size: 14.5px;">舉例：晚上家人都在家睡覺 → 開「居家警戒」，只警戒大門和窗戶；早上全家出門 → 切「外出警戒」，連房間紅外線感應也會偵測；下班回家 → 切「解除警戒」，關掉警戒避免一直跳通知。</p>
+      <div class="callout-tag nw">🎯 重點記憶</div>
+      <div class="callout-title nw">三模式的差別只在「警戒哪些項目」</div>
+      <p><strong class="nw">居家 = 部分警戒</strong><span class="nw">（自選項目，</span><span class="nw">例如只警戒門窗，</span><span class="nw">不警戒紅外線感應）</span></p>
+      <p><strong class="nw">外出 = 全部警戒</strong><span class="nw">（所有項目都會推播通知）</span></p>
+      <p><strong class="nw">解除 = 全部關閉</strong><span class="nw">（不會發送安防推播）</span></p>
+      <p style="color: var(--ink-faint); margin-top: 12px; font-size: 14.5px;"><span class="nw">舉例：晚上家人都在家睡覺 →</span> <span class="nw">開「居家警戒」，</span><span class="nw">只警戒大門和窗戶；</span><span class="nw">早上全家出門 →</span> <span class="nw">切「外出警戒」，</span><span class="nw">連房間紅外線</span><span class="nw">感應也會偵測；</span><span class="nw">下班回家 →</span> <span class="nw">切「解除警戒」，</span><span class="nw">關掉警戒</span><span class="nw">避免一直跳通知。</span></p>
     </div>
   </section>
 
   <!-- ===== 安防 vs 自動化 ===== -->
   <section id="security-vs-auto">
-    <div class="section-num">02.2 / Common Mistake — 最常見的觀念混淆</div>
-    <h2>安防模式 ≠ 自動化<br>這是兩件事</h2>
+    <div class="section-num">02.2 / Common Mistake — <span class="nw">最常見的觀念混淆</span></div>
+    <h2 data-lb-ok><span class="nw">安防模式 ≠ 自動化</span><br class="lb"><span class="nw">這是兩件事</span></h2>
     <div class="divider"></div>
 
-    <p class="lead">這是新手 90% 會搞錯的觀念。<br>請務必把這兩個系統<strong style="color: var(--accent); font-weight: 700;">當成兩條獨立的軌道</strong>來理解。</p>
+    <p class="lead"><span class="nw">這是新手</span> <span class="nw">90% 會搞錯的觀念。</span><br><span class="nw">請務必把這兩個系統</span><strong class="nw" style="color: var(--accent); font-weight: 700;">當成兩條獨立的軌道</strong><span class="nw">來理解。</span></p>
 
     <div class="compare-cards">
       <div class="notify-card">
         <div class="notify-icon">🛡️</div>
-        <div class="notify-name">安防系統</div>
+        <div class="notify-name nw">安防系統</div>
         <div class="notify-en">SECURITY</div>
-        <p style="font-size: 15px; color: var(--ink-soft); margin-bottom: 16px;">用來<strong style="color: var(--ink);">「通知遠端的人」</strong>家裡發生什麼事。</p>
+        <p style="font-size: 15px; color: var(--ink-soft); margin-bottom: 16px;"><span class="nw">用來</span><strong class="nw" style="color: var(--ink);">「通知遠端的人」</strong><span class="nw">家裡發生什麼事。</span></p>
         <ul class="notify-list">
-          <li>主要動作：<strong>推播通知 / 簡訊 / 電話</strong></li>
-          <li>觸發條件：受「安防模式」管控</li>
-          <li>解除警戒時 → 不會通知</li>
-          <li>對象：使用者本人、家屬、保全</li>
+          <li><span class="nw">主要動作：</span><strong class="nw">推播通知 / 簡訊 / 電話</strong></li>
+          <li class="nw">觸發條件：受「安防模式」管控</li>
+          <li class="nw">解除警戒時 → 不會通知</li>
+          <li class="nw">對象：使用者本人、家屬、保全</li>
         </ul>
         <div class="notify-when">
-          <strong>典型使用：</strong>大家都出門 → 開「外出警戒」 → 有人闖入 → 推播給屋主。
+          <strong class="nw">典型使用：</strong><span class="nw">大家都出門 →</span> <span class="nw">開「外出警戒」 →</span> <span class="nw">有人闖入 →</span> <span class="nw">推播給屋主。</span>
         </div>
       </div>
 
       <div class="notify-card bell">
         <div class="notify-icon">⚙️</div>
-        <div class="notify-name">自動化規則</div>
+        <div class="notify-name nw">自動化規則</div>
         <div class="notify-en">AUTOMATION</div>
-        <p style="font-size: 15px; color: var(--ink-soft); margin-bottom: 16px;">用來<strong style="color: var(--ink);">「讓家裡的設備自己動作」</strong>，不在乎遠端有沒有收到。</p>
+        <p style="font-size: 15px; color: var(--ink-soft); margin-bottom: 16px;"><span class="nw">用來</span><strong class="nw" style="color: var(--ink);">「讓家裡的設備自己動作」</strong>，<span class="nw">不在乎遠端</span><span class="nw">有沒有收到。</span></p>
         <ul class="notify-list">
-          <li>主要動作：<strong>開關燈、開關插座、響情境鈴</strong></li>
-          <li>觸發條件：規則一直在跑，不管安防模式</li>
-          <li>解除警戒時 → 仍會運作</li>
-          <li>對象：屋內當下的人</li>
+          <li><span class="nw">主要動作：</span><strong class="nw">開關燈、開關插座、響情境鈴</strong></li>
+          <li><span class="nw">觸發條件：</span><span class="nw">規則一直在跑，</span><span class="nw">不管安防模式</span></li>
+          <li class="nw">解除警戒時 → 仍會運作</li>
+          <li class="nw">對象：屋內當下的人</li>
         </ul>
         <div class="notify-when">
-          <strong>典型使用：</strong>長輩進客廳 → 自動開電扇。這跟有沒有設安防無關，只要主機通電、規則啟用就會跑。
+          <strong class="nw">典型使用：</strong><span class="nw">長輩進客廳 →</span> <span class="nw">自動開電扇。</span><span class="nw">這跟有沒有設安防無關，</span><span class="nw">只要主機通電、</span><span class="nw">規則啟用就會跑。</span>
         </div>
       </div>
     </div>
 
     <div class="callout warn">
-      <div class="callout-tag">⚠ 常見誤解</div>
-      <div class="callout-title">「我把安防解除，為什麼電扇還是會自動開？」</div>
-      <p>因為「自動開電扇」是一條<strong>自動化規則</strong>，不是安防警戒。<strong>安防模式不會關掉自動化</strong>。</p>
-      <p>反過來也一樣：你把家裡的所有自動化都刪掉，<strong>安防警戒還是會運作</strong>—— 因為安防是另一條軌道。</p>
-      <p style="margin-top: 12px;">講給客戶聽時可以這樣比喻：<em>「安防是門口的保全，自動化是家裡的傭人。保全請假不會影響傭人煮飯。」</em></p>
+      <div class="callout-tag nw">⚠ 常見誤解</div>
+      <div class="callout-title"><span class="nw">「我把安防解除，</span><span class="nw">為什麼電扇</span><span class="nw">還是會自動開？」</span></div>
+      <p><span class="nw">因為「自動開電扇」是一條</span><strong class="nw">自動化規則</strong>，<span class="nw">不是安防警戒。</span><strong class="nw">安防模式不會關掉自動化</strong>。</p>
+      <p><span class="nw">反過來也一樣：</span><span class="nw">你把家裡的</span><span class="nw">所有自動化都刪掉，</span><strong class="nw">安防警戒還是會運作</strong>—— <span class="nw">因為安防是</span><span class="nw">另一條軌道。</span></p>
+      <p style="margin-top: 12px;"><span class="nw">講給客戶聽時</span><span class="nw">可以這樣比喻：</span><em><span class="nw">「安防是門口的保全，</span><span class="nw">自動化是家裡的傭人。</span><span class="nw">保全請假</span><span class="nw">不會影響</span><span class="nw">傭人煮飯。」</span></em></p>
     </div>
 
     <!-- ===== 訊號路徑圖解 ===== -->
-    <h3 style="margin-top: 60px; padding-bottom: 12px; border-bottom: 2px solid var(--ink);">▎ 為什麼這兩件事本質上不同？— 看訊號走到哪</h3>
+    <h3 data-lb-ok style="margin-top: 60px; padding-bottom: 12px; border-bottom: 2px solid var(--ink);"><span class="nw">▎ 為什麼這兩件事</span> <span class="nw">本質上不同？</span> <span class="nw">— 看訊號走到哪</span></h3>
 
     <p style="margin-top: 20px; max-width: 760px;">
-      很多人會把「通訊協定」（Z-Wave）和「網路通知」（推播）混為一談 ——
-      <strong style="color: var(--ink);">這兩個是完全不同層次的東西</strong>。
-      看下面這張圖，你就會理解：「沒網路時自動化還能跑、但推播會收不到」這句話到底在講什麼。
+      <span class="nw">很多人會</span><span class="nw">把「通訊協定」</span><span class="nw">（Z-Wave）</span><span class="nw">和「網路通知」</span><span class="nw">（推播）混為一談 ——</span>
+      <strong class="nw" style="color: var(--ink);">這兩個是完全不同層次的東西</strong>。
+      <span class="nw">看下面這張圖，</span><span class="nw">你就會理解：</span><span class="nw">「沒網路時</span><span class="nw">自動化還能跑、</span><span class="nw">但推播會收</span><span class="nw">不到」這句話</span><span class="nw">到底在講什麼。</span>
     </p>
 
     <div style="background: var(--paper); border: 1px solid var(--line); padding: 36px 40px; margin: 28px 0;">
@@ -1492,130 +1514,130 @@ p {
 
     <div class="two-col" style="margin-top: 32px;">
       <div class="concept-card">
-        <div class="kicker">A · 安防推播</div>
-        <h4 style="color: var(--accent); margin-bottom: 12px;">訊號要走 5 個環節</h4>
-        <p style="font-size: 14.5px; line-height: 1.7;">感應器 → 主機 → <strong>家中路由器</strong> → <strong>網際網路</strong> → <strong>推播伺服器</strong>（Google FCM / Apple APNS）→ 手機。</p>
-        <p style="font-size: 14px; color: var(--ink-faint); margin-top: 10px;">中間任一環節斷掉（中華電信當機、家中 WiFi 故障、屋主手機沒網路、伺服器塞車），<strong style="color: var(--warn);">推播就會收不到</strong>。</p>
+        <div class="kicker nw">A · 安防推播</div>
+        <h4 class="nw" style="color: var(--accent); margin-bottom: 12px;">訊號要走 5 個環節</h4>
+        <p style="font-size: 14.5px; line-height: 1.7;"><span class="nw">感應器 →</span> <span class="nw">主機 →</span> <strong class="nw">家中路由器</strong> → <strong class="nw">網際網路</strong> → <strong class="nw">推播伺服器</strong>（Google FCM / Apple <span class="nw">APNS）→ 手機。</span></p>
+        <p style="font-size: 14px; color: var(--ink-faint); margin-top: 10px;"><span class="nw">中間任一</span><span class="nw">環節斷掉（中華電信當機、家中</span> WiFi <span class="nw">故障、屋主手機沒網路、</span><span class="nw">伺服器塞車），</span><strong class="nw" style="color: var(--warn);">推播就會收不到</strong>。</p>
       </div>
 
       <div class="concept-card highlight">
-        <div class="kicker">B · 自動化</div>
-        <h4 style="color: var(--ok); margin-bottom: 12px;">訊號只在家裡走，全程 Z-Wave</h4>
-        <p style="font-size: 14.5px; line-height: 1.7;">感應器 → 主機 → 控制器（插座 / 警報器 / 情境鈴）→ 電器動作。<strong>完全不碰網路</strong>。</p>
-        <p style="font-size: 14px; color: var(--ink-faint); margin-top: 10px;"><strong style="color: var(--ok);">就算路由器壞掉、台灣海纜斷線、Anthropic 倒閉</strong> —— 只要你家還有電，這條規則照樣會跑。</p>
+        <div class="kicker nw">B · 自動化</div>
+        <h4 data-lb-ok style="color: var(--ok); margin-bottom: 12px;"><span class="nw">訊號只在家裡走，</span> <span class="nw">全程 Z-Wave</span></h4>
+        <p style="font-size: 14.5px; line-height: 1.7;"><span class="nw">感應器 →</span> <span class="nw">主機 →</span> <span class="nw">控制器（插座 /</span> <span class="nw">警報器 /</span> <span class="nw">情境鈴）→</span> <span class="nw">電器動作。</span><strong class="nw">完全不碰網路</strong>。</p>
+        <p style="font-size: 14px; color: var(--ink-faint); margin-top: 10px;"><strong style="color: var(--ok);"><span class="nw">就算路由器壞掉、</span><span class="nw">台灣海纜斷線、</span><span class="nw">Anthropic</span> <span class="nw">倒閉</span></strong><span class="nw"> —— 只要你家還有電，</span><span class="nw">這條規則照樣會跑。</span></p>
       </div>
     </div>
 
     <div class="callout warn" style="margin-top: 28px;">
-      <div class="callout-tag">🧠 觀念釐清</div>
-      <div class="callout-title">通訊協定 vs 網路通知 — 是兩個層次</div>
-      <p><strong>Z-Wave 是「家裡內部設備講話的語言」</strong>—— 像是公司內部講台語溝通。範圍只在家內，速度快、不耗網路。</p>
-      <p><strong>WiFi / 網際網路是「家裡和外界的橋樑」</strong>—— 像是要打電話到國外時走的電信網路。需要網路供應商（中華電信）、需要對方手機在線。</p>
-      <p style="margin-top: 12px;">「安防推播」要兩個都用上：先用 Z-Wave 在家裡蒐集訊號，再用網路把通知推到遠方。<strong>「自動化」只用 Z-Wave，所以更穩、更快、不靠網路</strong>。這就是為什麼安防會比自動化「脆弱」一點 —— 它要過更多關。</p>
+      <div class="callout-tag nw">🧠 觀念釐清</div>
+      <div class="callout-title"><span class="nw">通訊協定</span> <span class="nw">vs 網路通知 —</span> <span class="nw">是兩個層次</span></div>
+      <p><strong><span class="nw">Z-Wave 是「家裡內部</span><span class="nw">設備講話的語言」</span></strong>—— <span class="nw">像是公司</span><span class="nw">內部講台語溝通。</span><span class="nw">範圍只在家內，</span><span class="nw">速度快、</span><span class="nw">不耗網路。</span></p>
+      <p><strong><span class="nw">WiFi / 網際網路</span><span class="nw">是「家裡和外界的橋樑」</span></strong>—— <span class="nw">像是要打電話到</span><span class="nw">國外時走的</span><span class="nw">電信網路。</span><span class="nw">需要網路</span><span class="nw">供應商（中華電信）、</span><span class="nw">需要對方手機在線。</span></p>
+      <p style="margin-top: 12px;"><span class="nw">「安防推播」要</span><span class="nw">兩個都用上：先用</span> Z-Wave <span class="nw">在家裡蒐集訊號，</span><span class="nw">再用網路把</span><span class="nw">通知推到遠方。</span><strong><span class="nw">「自動化」只用</span> <span class="nw">Z-Wave，</span><span class="nw">所以更穩、更快、</span><span class="nw">不靠網路</span></strong>。<span class="nw">這就是為什麼安防</span><span class="nw">會比自動化「脆弱」</span><span class="nw">一點 ——</span> <span class="nw">它要過更多關。</span></p>
     </div>
   </section>
 
   <!-- ===== 推播 vs 情境鈴 ===== -->
   <section id="push-vs-bell">
-    <div class="section-num">02.3 / Notification — 推播與情境鈴的差異</div>
-    <h2>推播通知<br>vs 情境鈴</h2>
+    <div class="section-num">02.3 / Notification — <span class="nw">推播與情境鈴的差異</span></div>
+    <h2 data-lb-ok><span class="nw">推播通知</span> <br class="lb"><span class="nw">vs 情境鈴</span></h2>
     <div class="divider"></div>
 
-    <p class="lead">這兩種「通知方式」用途完全不同。建議客戶用哪一種，差別很大。<br>選錯的話 —— 不是<strong style="color: var(--accent);">沒人知道事情發生</strong>，就是<strong style="color: var(--accent);">通知到不該通知的人</strong>。</p>
+    <p class="lead"><span class="nw">這兩種「通知方式」</span><span class="nw">用途完全不同。</span><span class="nw">建議客戶用哪一種，</span><span class="nw">差別很大。</span><br><span class="nw">選錯的話 ——</span> <span class="nw">不是</span><strong class="nw" style="color: var(--accent);">沒人知道事情發生</strong>，<span class="nw">就是</span><strong class="nw" style="color: var(--accent);">通知到不該通知的人</strong>。</p>
 
     <div class="compare-cards">
       <div class="notify-card">
         <div class="notify-icon">📱</div>
-        <div class="notify-name">推播通知</div>
+        <div class="notify-name nw">推播通知</div>
         <div class="notify-en">PUSH NOTIFICATION</div>
-        <p style="font-size: 15px; color: var(--ink-soft); margin-bottom: 16px;">透過 APP 推播 / 簡訊 / 電話通知<strong style="color: var(--ink);">遠端</strong>的人。</p>
+        <p style="font-size: 15px; color: var(--ink-soft); margin-bottom: 16px;"><span class="nw">透過</span> <span class="nw">APP 推播 /</span> <span class="nw">簡訊 /</span> <span class="nw">電話通知</span><span class="nw"><strong class="nw" style="color: var(--ink);">遠端</strong>的人。</span></p>
         <ul class="notify-list">
-          <li>通知對象：<strong>不在現場</strong>的家屬、子女</li>
-          <li>傳送方式：手機 APP、雲端</li>
-          <li>需要網路：要 ✓</li>
-          <li>觸發機制：通常綁定「安防模式」</li>
+          <li class="nw">通知對象：<strong>不在現場</strong>的家屬、子女</li>
+          <li class="nw">傳送方式：手機 APP、雲端</li>
+          <li class="nw">需要網路：要 ✓</li>
+          <li class="nw">觸發機制：通常綁定「安防模式」</li>
         </ul>
         <div class="notify-when">
-          <strong>適合：</strong>子女在外、長輩獨居 → 異常需要遠方知道（闖入、跌倒、未歸、煙霧）。
+          <strong class="nw">適合：</strong><span class="nw">子女在外、</span><span class="nw">長輩獨居 →</span> <span class="nw">異常需要</span><span class="nw">遠方知道（闖入、跌倒、未歸、煙霧）。</span>
         </div>
       </div>
 
       <div class="notify-card bell">
         <div class="notify-icon">🔔</div>
-        <div class="notify-name">情境鈴</div>
+        <div class="notify-name nw">情境鈴</div>
         <div class="notify-en">SMART CHIME</div>
-        <p style="font-size: 15px; color: var(--ink-soft); margin-bottom: 16px;">家裡實際發出聲音，通知<strong style="color: var(--ink);">在現場</strong>的人。</p>
+        <p style="font-size: 15px; color: var(--ink-soft); margin-bottom: 16px;"><span class="nw">家裡實際發出聲音，通知</span><span class="nw"><strong class="nw" style="color: var(--ink);">在現場</strong>的人。</span></p>
         <ul class="notify-list">
-          <li>通知對象：<strong>家裡的</strong>外勞、家人、長輩本人</li>
-          <li>傳送方式：實體鈴聲（多種音樂可選）</li>
-          <li>需要網路：不需要 ✗（純 Z-Wave）</li>
-          <li>觸發機制：自動化規則</li>
+          <li><span class="nw">通知對象：</span><strong class="nw">家裡的</strong><span class="nw">外勞、家人、</span><span class="nw">長輩本人</span></li>
+          <li><span class="nw">傳送方式：</span><span class="nw">實體鈴聲（多種音樂可選）</span></li>
+          <li><span class="nw">需要網路：</span><span class="nw">不需要</span> <span class="nw">✗（純 Z-Wave）</span></li>
+          <li class="nw">觸發機制：自動化規則</li>
         </ul>
         <div class="notify-when">
-          <strong>適合：</strong>家裡有看護、外勞、或長輩自己 → 需要立刻有人到現場處理。
+          <strong class="nw">適合：</strong><span class="nw">家裡有看護、外勞、</span><span class="nw">或長輩自己 →</span> <span class="nw">需要立刻</span><span class="nw">有人到現場處理。</span>
         </div>
       </div>
     </div>
 
     <div class="callout">
-      <div class="callout-tag">💬 怎麼建議客戶選</div>
-      <div class="callout-title">關鍵問題：「事情發生時，誰應該最先知道？」</div>
-      <p><strong>家裡有看護 / 外勞 / 配偶 24 小時在旁</strong> → 用情境鈴。長輩跌倒、淹水、進廚房，看護當下就能反應。推播給遠方子女反而沒用 —— 子女打電話過來，看護還沒看到。</p>
-      <p><strong>長輩獨居 / 子女在外 / 家中無人</strong> → 用推播。情境鈴在家裡響沒人聽到也沒用，必須推播給遠方家屬。</p>
-      <p><strong>兩者都需要</strong> → 同一個事件可以同時觸發推播 + 情境鈴。例如「淹水」就應該兩個都開。</p>
+      <div class="callout-tag nw">💬 怎麼建議客戶選</div>
+      <div class="callout-title"><span class="nw">關鍵問題：</span><span class="nw">「事情發生時，</span><span class="nw">誰應該最先知道？」</span></div>
+      <p><strong><span class="nw">家裡有看護 /</span> <span class="nw">外勞 /</span> <span class="nw">配偶</span> <span class="nw">24 小時在旁</span></strong> → <span class="nw">用情境鈴。</span><span class="nw">長輩跌倒、淹水、</span><span class="nw">進廚房，</span><span class="nw">看護當下就能反應。</span><span class="nw">推播給遠方</span><span class="nw">子女反而</span><span class="nw">沒用 ——</span> <span class="nw">子女打電話過來，</span><span class="nw">看護還沒看到。</span></p>
+      <p><strong><span class="nw">長輩獨居 /</span> <span class="nw">子女在外 /</span> <span class="nw">家中無人</span></strong> → <span class="nw">用推播。</span><span class="nw">情境鈴在</span><span class="nw">家裡響沒人</span><span class="nw">聽到也沒用，</span><span class="nw">必須推播給遠方家屬。</span></p>
+      <p><strong class="nw">兩者都需要</strong> → <span class="nw">同一個事件</span><span class="nw">可以同時</span><span class="nw">觸發推播 +</span> <span class="nw">情境鈴。</span><span class="nw">例如「淹水」</span><span class="nw">就應該兩個都開。</span></p>
     </div>
 
-    <table class="compare-table" style="margin-top: 32px;">
+    <div class="table-scroll"><table class="compare-table" style="margin-top: 32px;">
       <thead>
         <tr>
-          <th style="width: 30%;">情境</th>
-          <th class="accent-head">建議方式</th>
-          <th>原因</th>
+          <th class="nw" style="width: 30%;">情境</th>
+          <th class="accent-head nw">建議方式</th>
+          <th class="nw">原因</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td class="feature">外出時有人闖入</td>
-          <td class="win">推播（綁外出警戒）</td>
-          <td>家裡沒人，必須通知遠端屋主</td>
+          <td class="feature nw">外出時有人闖入</td>
+          <td class="win nw">推播（綁外出警戒）</td>
+          <td class="nw">家裡沒人，必須通知遠端屋主</td>
         </tr>
         <tr>
-          <td class="feature">長輩呼叫外勞</td>
-          <td class="win">情境鈴</td>
-          <td>外勞在家，要當下聽到、馬上去</td>
+          <td class="feature nw">長輩呼叫外勞</td>
+          <td class="win nw">情境鈴</td>
+          <td class="nw">外勞在家，要當下聽到、馬上去</td>
         </tr>
         <tr>
-          <td class="feature">浴室淹水</td>
-          <td class="win">兩者都要</td>
-          <td>家人要當下處理 + 子女要知道</td>
+          <td class="feature nw">浴室淹水</td>
+          <td class="win nw">兩者都要</td>
+          <td class="nw">家人要當下處理 + 子女要知道</td>
         </tr>
         <tr>
-          <td class="feature">長輩進客廳開電扇</td>
-          <td class="win">不需要通知（純自動化）</td>
-          <td>這是便利功能，不是事件</td>
+          <td class="feature nw">長輩進客廳開電扇</td>
+          <td class="win nw">不需要通知（純自動化）</td>
+          <td class="nw">這是便利功能，不是事件</td>
         </tr>
       </tbody>
-    </table>
+    </table></div>
   </section>
 
   <!-- ===== 02.4 設備設定的魔鬼細節 ===== -->
   <section id="settings-detail">
-    <div class="section-num">02.4 / Hidden Settings — 大家最常忽略的設定細節</div>
-    <h2>規則寫好了卻不動？<br>八成是「設備設定」沒打開</h2>
+    <div class="section-num">02.4 / Hidden Settings — <span class="nw">大家最常</span><span class="nw">忽略的設定細節</span></div>
+    <h2 data-lb-ok><span class="nw">規則寫好了卻不動？</span> <br class="lb"><span class="nw">八成是「設備設定」</span><span class="nw">沒打開</span></h2>
     <div class="divider"></div>
 
-    <p class="lead">這個章節是經驗值最高的部分 ——
-    <strong style="color: var(--ink); font-weight: 700;">規則寫對、設備裝好、APP 也加入了</strong>，但規則就是不會觸發 ——
-    通常都是因為設備本身的「進階設定」沒打開。
-    這些設定不在自動化規則裡，要去<strong style="color: var(--accent);">設備本身的設定頁</strong>找。</p>
+    <p class="lead"><span class="nw">這個章節是</span><span class="nw">經驗值最高的部分 ——</span>
+    <strong style="color: var(--ink); font-weight: 700;"><span class="nw">規則寫對、</span><span class="nw">設備裝好、</span><span class="nw">APP</span> <span class="nw">也加入了</span></strong>，<span class="nw">但規則就是不會觸發 ——</span>
+    <span class="nw">通常都是</span><span class="nw">因為設備</span><span class="nw">本身的「進階設定」沒打開。</span>
+    <span class="nw">這些設定</span><span class="nw">不在自動化</span><span class="nw">規則裡，要去</span><span class="nw"><strong class="nw" style="color: var(--accent);">設備本身的設定頁</strong>找。</span></p>
 
     <!-- ============ 細節 1：久留 / 久離 ============ -->
-    <h3 style="margin-top: 40px; padding-bottom: 12px; border-bottom: 2px solid var(--ink);">▎ 細節 1 — 久留 / 久離 不是「自動就有」</h3>
+    <h3 data-lb-ok style="margin-top: 40px; padding-bottom: 12px; border-bottom: 2px solid var(--ink);"><span class="nw">▎ 細節 1 —</span> <span class="nw">久留 / 久離</span> <span class="nw">不是「自動就有」</span></h3>
 
     <p style="margin-top: 20px; max-width: 760px;">
-      毫米波存在感測器預設只會回報「現在有沒有人」這個瞬時狀態。
-      <strong>「久留 30 分鐘」「久離 5 分鐘」這種延伸狀態，要去設備設定頁面手動打開，並且輸入時間參數</strong>。
-      很多人裝完之後直接寫自動化規則去抓「久留」事件 —— 但根本沒打開這個選項，事件永遠不會發生。
+      <span class="nw">毫米波存在感測器</span><span class="nw">預設只會</span><span class="nw">回報「現在有沒有人」</span><span class="nw">這個瞬時狀態。</span>
+      <strong><span class="nw">「久留</span> <span class="nw">30 分鐘」「久離</span> <span class="nw">5 分鐘」這種延伸狀態，</span><span class="nw">要去設備設定頁面</span><span class="nw">手動打開，</span><span class="nw">並且輸入時間參數</span></strong>。
+      <span class="nw">很多人裝完</span><span class="nw">之後直接寫</span><span class="nw">自動化規則去抓「久留」</span><span class="nw">事件 ——</span> <span class="nw">但根本沒</span><span class="nw">打開這個選項，</span><span class="nw">事件永遠不會發生。</span>
     </p>
 
     <div class="two-col" style="margin-top: 32px; align-items: stretch;">
@@ -1625,18 +1647,18 @@ p {
           <div style="background: var(--ink); color: var(--paper); padding: 14px 18px; display: flex; align-items: center; gap: 10px;">
             <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px;">←</span>
             <div>
-              <div style="font-family: 'Noto Serif TC', serif; font-size: 14px; font-weight: 700;">毫米波存在感測器</div>
+              <div class="nw" style="font-family: 'Noto Serif TC', serif; font-size: 14px; font-weight: 700;">毫米波存在感測器</div>
               <div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--ink-faint); letter-spacing: 0.1em;">DEVICE SETTINGS</div>
             </div>
           </div>
 
           <div style="padding: 16px 18px;">
-            <div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.2em; color: var(--accent); font-weight: 600; margin-bottom: 8px;">▎ 偵測模式</div>
+            <div class="nw" style="font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.2em; color: var(--accent); font-weight: 600; margin-bottom: 8px;">▎ 偵測模式</div>
 
             <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line);">
               <div>
-                <div style="font-size: 13px; font-weight: 500; color: var(--ink);">啟用「久留」偵測</div>
-                <div style="font-size: 11px; color: var(--ink-faint); margin-top: 2px;">持續在場超過設定時間時觸發</div>
+                <div class="nw" style="font-size: 13px; font-weight: 500; color: var(--ink);">啟用「久留」偵測</div>
+                <div class="nw" style="font-size: 11px; color: var(--ink-faint); margin-top: 2px;">持續在場超過設定時間時觸發</div>
               </div>
               <div style="width: 40px; height: 22px; background: var(--ok); border-radius: 11px; position: relative;">
                 <div style="position: absolute; right: 2px; top: 2px; width: 18px; height: 18px; background: white; border-radius: 50%;"></div>
@@ -1645,15 +1667,15 @@ p {
 
             <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 0 12px 16px; border-bottom: 1px solid var(--line); background: rgba(194, 65, 12, 0.04);">
               <div>
-                <div style="font-size: 12.5px; color: var(--ink-soft);">久留時間</div>
+                <div class="nw" style="font-size: 12.5px; color: var(--ink-soft);">久留時間</div>
               </div>
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--ink); padding: 4px 12px; border: 1px solid var(--line); background: white;">30 分鐘</div>
+              <div class="nw" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--ink); padding: 4px 12px; border: 1px solid var(--line); background: white;">30 分鐘</div>
             </div>
 
             <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line);">
               <div>
-                <div style="font-size: 13px; font-weight: 500; color: var(--ink);">啟用「久離」偵測</div>
-                <div style="font-size: 11px; color: var(--ink-faint); margin-top: 2px;">持續無人超過設定時間時觸發</div>
+                <div class="nw" style="font-size: 13px; font-weight: 500; color: var(--ink);">啟用「久離」偵測</div>
+                <div class="nw" style="font-size: 11px; color: var(--ink-faint); margin-top: 2px;">持續無人超過設定時間時觸發</div>
               </div>
               <div style="width: 40px; height: 22px; background: var(--ok); border-radius: 11px; position: relative;">
                 <div style="position: absolute; right: 2px; top: 2px; width: 18px; height: 18px; background: white; border-radius: 50%;"></div>
@@ -1662,64 +1684,64 @@ p {
 
             <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 0 12px 16px; background: rgba(194, 65, 12, 0.04);">
               <div>
-                <div style="font-size: 12.5px; color: var(--ink-soft);">久離時間</div>
+                <div class="nw" style="font-size: 12.5px; color: var(--ink-soft);">久離時間</div>
               </div>
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--ink); padding: 4px 12px; border: 1px solid var(--line); background: white;">5 分鐘</div>
+              <div class="nw" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--ink); padding: 4px 12px; border: 1px solid var(--line); background: white;">5 分鐘</div>
             </div>
           </div>
         </div>
 
-        <div style="text-align: center; margin-top: 16px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: rgba(255,255,255,0.5); letter-spacing: 0.15em;">DEVICE SETTING PAGE · MOCK</div>
+        <div style="text-align: center; margin-top: 16px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: rgba(255,255,255,0.5); letter-spacing: 0.15em;"><span class="nw">DEVICE SETTING PAGE ·</span> <span class="nw">MOCK</span></div>
       </div>
 
       <div>
-        <h4 style="margin-bottom: 14px;">為什麼這些選項不能預設開啟？</h4>
-        <p style="font-size: 15px;">因為「久留」「久離」對<strong>每個空間的合理時間都不一樣</strong>：</p>
+        <h4 class="nw" style="margin-bottom: 14px;">為什麼這些選項不能預設開啟？</h4>
+        <p style="font-size: 15px;"><span class="nw">因為「久留」「久離」對</span><strong class="nw">每個空間的合理時間都不一樣</strong>：</p>
 
         <div style="background: var(--paper); border: 1px solid var(--line); padding: 18px 22px; margin: 14px 0; font-size: 14px;">
-          <div style="margin-bottom: 10px;">🛁 浴室「久留」 → <strong>建議 20-30 分鐘</strong>（洗澡正常時間）</div>
-          <div style="margin-bottom: 10px;">🛋 客廳「久離」 → <strong>建議 5-10 分鐘</strong>（避免去廁所就被誤判）</div>
-          <div style="margin-bottom: 10px;">🛏 臥室「久留」 → <strong>建議 4-8 小時</strong>（睡眠時間）</div>
-          <div>🍳 廚房「久留」 → <strong>建議 30 分鐘</strong>（避免瓦斯久開）</div>
+          <div style="margin-bottom: 10px;"><span class="nw">🛁 浴室「久留」 →</span> <strong class="nw">建議 20-30 分鐘</strong><span class="nw">（洗澡正常時間）</span></div>
+          <div style="margin-bottom: 10px;"><span class="nw">🛋 客廳「久離」 →</span> <strong class="nw">建議 5-10 分鐘</strong><span class="nw">（避免去廁所就被誤判）</span></div>
+          <div style="margin-bottom: 10px;"><span class="nw">🛏 臥室「久留」 →</span> <strong class="nw">建議 4-8 小時</strong><span class="nw">（睡眠時間）</span></div>
+          <div><span class="nw">🍳 廚房「久留」 →</span> <strong class="nw">建議 30 分鐘</strong><span class="nw">（避免瓦斯久開）</span></div>
         </div>
 
-        <h4 style="margin-top: 20px; margin-bottom: 10px; color: var(--accent);">最常見的踩雷</h4>
-        <p style="font-size: 14.5px;">客戶說「我寫了規則為什麼不會跑」，遠端排查時 90% 是這幾種：</p>
+        <h4 class="nw" style="margin-top: 20px; margin-bottom: 10px; color: var(--accent);">最常見的踩雷</h4>
+        <p style="font-size: 14.5px;"><span class="nw">客戶說「我</span><span class="nw">寫了規則</span><span class="nw">為什麼不會跑」，</span><span class="nw">遠端排查時</span> <span class="nw">90% 是這幾種：</span></p>
         <ul style="list-style: none; margin-top: 10px;">
           <li style="padding: 6px 0 6px 24px; position: relative; font-size: 14px; color: var(--ink-soft);">
             <span style="position: absolute; left: 0; color: var(--warn); font-weight: 700;">✗</span>
-            根本沒打開「久留偵測」這個選項
+            <span class="nw">根本沒打開「久留偵測」</span><span class="nw">這個選項</span>
           </li>
           <li style="padding: 6px 0 6px 24px; position: relative; font-size: 14px; color: var(--ink-soft);">
             <span style="position: absolute; left: 0; color: var(--warn); font-weight: 700;">✗</span>
-            時間設成 0 分鐘（等於沒設）
+            <span class="nw">時間設成</span> <span class="nw">0 分鐘（等於沒設）</span>
           </li>
           <li style="padding: 6px 0 6px 24px; position: relative; font-size: 14px; color: var(--ink-soft);">
             <span style="position: absolute; left: 0; color: var(--warn); font-weight: 700;">✗</span>
-            自動化規則裡選的事件名稱和設備設定不一致（例如規則抓「離開」但設備發的是「久離」）
+            <span class="nw">自動化規則裡選的</span><span class="nw">事件名稱和</span><span class="nw">設備設定</span><span class="nw">不一致（例如規則抓「離開」但</span><span class="nw">設備發的是「久離」）</span>
           </li>
         </ul>
       </div>
     </div>
 
     <div class="callout">
-      <div class="callout-tag">🔧 安裝 SOP</div>
-      <div class="callout-title">建議的設定順序</div>
-      <p><strong>① 加入設備到主機</strong> → ② <strong style="color: var(--accent);">進設備設定頁，打開所有要用的進階偵測選項並設定時間</strong> → ③ 寫自動化規則 → ④ 實地測試（請人在現場停留超過設定時間，看規則有沒有觸發）。</p>
-      <p>第②步是大家最常跳過的。<strong>規則寫得再漂亮，這個沒打開就全部白搭</strong>。</p>
+      <div class="callout-tag nw">🔧 安裝 SOP</div>
+      <div class="callout-title nw">建議的設定順序</div>
+      <p><strong class="nw">① 加入設備到主機</strong> → ② <strong style="color: var(--accent);"><span class="nw">進設備設定頁，</span><span class="nw">打開所有</span><span class="nw">要用的進階</span><span class="nw">偵測選項並</span><span class="nw">設定時間</span></strong> → <span class="nw">③ 寫自動化規則 →</span> <span class="nw">④ 實地測試（請人在</span><span class="nw">現場停留</span><span class="nw">超過設定時間，</span><span class="nw">看規則有沒有觸發）。</span></p>
+      <p><span class="nw">第②步是</span><span class="nw">大家最常</span><span class="nw">跳過的。</span><strong><span class="nw">規則寫得再漂亮，</span><span class="nw">這個沒打開就</span><span class="nw">全部白搭</span></strong>。</p>
     </div>
 
     <!-- ============ 細節 2：觸發回報延遲時間 ============ -->
-    <h3 style="margin-top: 60px; padding-bottom: 12px; border-bottom: 2px solid var(--ink);">▎ 細節 2 — 觸發回報延遲時間（秒）</h3>
+    <h3 data-lb-ok style="margin-top: 60px; padding-bottom: 12px; border-bottom: 2px solid var(--ink);"><span class="nw">▎ 細節 2 —</span> <span class="nw">觸發回報延遲時間（秒）</span></h3>
 
     <p style="margin-top: 20px; max-width: 760px;">
-      每個感測器設定頁裡都有一個叫「<strong>觸發回報延遲時間</strong>」（也可能叫「Trigger Delay」「Re-trigger Time」「持續確認時間」）的選項，<strong>原廠預設值是 0.3 秒</strong>。
-      但這個預設值<strong style="color: var(--warn);">太靈敏，會狂誤報</strong>；
-      然而設超過 3 秒以上又會<strong style="color: var(--accent);">漏掉真實事件</strong>。多數案場的合理範圍是 <strong>0.7-2 秒</strong>。
+      <span class="nw">每個感測器</span><span class="nw">設定頁裡</span><span class="nw">都有一個叫「</span><strong class="nw">觸發回報延遲時間</strong>」<span class="nw">（也可能叫「Trigger</span> Delay」「Re-trigger <span class="nw">Time」</span><span class="nw">「持續確認時間」）</span><span class="nw">的選項，</span><strong class="nw">原廠預設值是 0.3 秒</strong>。
+      <span class="nw">但這個預設值</span><strong class="nw" style="color: var(--warn);">太靈敏，會狂誤報</strong>；
+      <span class="nw">然而設超過</span> <span class="nw">3 秒以上又會</span><strong class="nw" style="color: var(--accent);">漏掉真實事件</strong>。<span class="nw">多數案場的</span><span class="nw">合理範圍是</span> <strong class="nw">0.7-2 秒</strong>。
     </p>
 
     <div style="background: var(--paper); border: 1px solid var(--line); padding: 36px 40px; margin: 28px 0;">
-      <h4 style="margin-bottom: 24px;">⏱ 它到底在做什麼？— 用時間軸看清楚</h4>
+      <h4 data-lb-ok style="margin-bottom: 24px;"><span class="nw">⏱ 它到底在做什麼？</span> <span class="nw">— 用時間軸看清楚</span></h4>
 
       <svg viewBox="0 0 800 380" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto;">
         <!-- 時間軸主幹 -->
@@ -1811,70 +1833,70 @@ p {
       </svg>
     </div>
 
-    <h4 style="margin-top: 40px; margin-bottom: 16px;">📐 各場景建議的延遲時間</h4>
+    <h4 class="nw" style="margin-top: 40px; margin-bottom: 16px;">📐 各場景建議的延遲時間</h4>
 
-    <table class="compare-table">
+    <div class="table-scroll"><table class="compare-table">
       <thead>
         <tr>
-          <th style="width: 24%;">場景</th>
-          <th class="accent-head">建議延遲</th>
-          <th>理由</th>
+          <th class="nw" style="width: 24%;">場景</th>
+          <th class="accent-head nw">建議延遲</th>
+          <th class="nw">理由</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td class="feature">大門入侵警報</td>
-          <td class="win">0.5-1 秒</td>
-          <td>真有人闖入要快通報，但要避開原廠 0.3 秒過敏值</td>
+          <td class="feature nw">大門入侵警報</td>
+          <td class="win nw">0.5-1 秒</td>
+          <td><span class="nw">真有人闖入要快通報，</span><span class="nw">但要避開原廠</span> <span class="nw">0.3 秒過敏值</span></td>
         </tr>
         <tr>
-          <td class="feature">客廳人體偵測</td>
-          <td class="win">1-2 秒</td>
-          <td>避免狗、貓、窗簾飄動、光影變化造成誤報</td>
+          <td class="feature nw">客廳人體偵測</td>
+          <td class="win nw">1-2 秒</td>
+          <td><span class="nw">避免狗、貓、</span><span class="nw">窗簾飄動、</span><span class="nw">光影變化造成誤報</span></td>
         </tr>
         <tr>
-          <td class="feature">浴室存在偵測</td>
-          <td class="win">1-2 秒</td>
-          <td>避免短暫進出（拿東西）誤判為「久留」起點</td>
+          <td class="feature nw">浴室存在偵測</td>
+          <td class="win nw">1-2 秒</td>
+          <td><span class="nw">避免短暫</span><span class="nw">進出（拿東西）</span><span class="nw">誤判為「久留」起點</span></td>
         </tr>
         <tr>
-          <td class="feature">廚房進入提醒</td>
-          <td class="win">0.7-1.5 秒</td>
-          <td>需要相對及時，但要過濾路過走道、沒進廚房的狀況</td>
+          <td class="feature nw">廚房進入提醒</td>
+          <td class="win nw">0.7-1.5 秒</td>
+          <td><span class="nw">需要相對及時，</span><span class="nw">但要過濾路過走道、</span><span class="nw">沒進廚房的狀況</span></td>
         </tr>
         <tr>
-          <td class="feature">陽台 / 倉庫</td>
-          <td class="win">1.5-3 秒</td>
-          <td>常有飛蟲、陽光變化，要抓真實滯留事件</td>
+          <td class="feature nw">陽台 / 倉庫</td>
+          <td class="win nw">1.5-3 秒</td>
+          <td><span class="nw">常有飛蟲、</span><span class="nw">陽光變化，</span><span class="nw">要抓真實滯留事件</span></td>
         </tr>
       </tbody>
-    </table>
+    </table></div>
 
     <div class="callout warn" style="margin-top: 32px;">
-      <div class="callout-tag">⚠ 雷區提醒</div>
-      <div class="callout-title">原廠預設不能用，但也不能矯枉過正</div>
-      <p><strong>原廠預設 0.3 秒太敏感</strong> —— 第一個禮拜客戶會被誤報煩到把整套系統關掉（蚊子、貓、窗簾飄動、光影變化都觸發）。<strong>誤報是系統信任感的頭號殺手</strong>，從此你做的所有工都浪費了。</p>
-      <p><strong>但反過來設到 3 秒以上也不行</strong> —— 長輩走得快，1-2 秒就通過感測器，那條規則永遠不會啟動。客戶會說「我裝了感測器但根本沒反應」 —— 這種「漏報」雖然安靜，但也是失敗。</p>
-      <p style="margin-top: 12px;"><strong>正確做法：第一次安裝先把每個感測器從 0.3 秒改成 1 秒當基準，</strong>再依場景微調到 0.5-2 秒之間。寧可一週後客戶反映「太靈敏」再縮短，也不要從 0.3 秒開始狂誤報。</p>
+      <div class="callout-tag nw">⚠ 雷區提醒</div>
+      <div class="callout-title nw">原廠預設不能用，但也不能矯枉過正</div>
+      <p><strong class="nw">原廠預設 0.3 秒太敏感</strong><span class="nw"> —— 第一個禮拜</span><span class="nw">客戶會被</span><span class="nw">誤報煩到把</span><span class="nw">整套系統</span><span class="nw">關掉（蚊子、貓、</span><span class="nw">窗簾飄動、</span><span class="nw">光影變化都觸發）。</span><strong class="nw">誤報是系統信任感的頭號殺手</strong>，<span class="nw">從此你做的</span><span class="nw">所有工都</span><span class="nw">浪費了。</span></p>
+      <p><strong><span class="nw">但反過來設到</span> <span class="nw">3 秒以上也不行</span></strong><span class="nw"> —— 長輩走得快，</span><span class="nw">1-2</span> <span class="nw">秒就通過感測器，</span><span class="nw">那條規則</span><span class="nw">永遠不會啟動。</span><span class="nw">客戶會說「我裝了感測器但</span><span class="nw">根本沒反應」 ——</span> <span class="nw">這種「漏報」雖然安靜，</span><span class="nw">但也是失敗。</span></p>
+      <p style="margin-top: 12px;"><strong><span class="nw">正確做法：</span><span class="nw">第一次安裝</span><span class="nw">先把每個感測器從</span> <span class="nw">0.3 秒改成</span> <span class="nw">1 秒當基準，</span></strong><span class="nw">再依場景微調到</span> <span class="nw">0.5-2 秒之間。</span><span class="nw">寧可一週後</span><span class="nw">客戶反映「太靈敏」再縮短，</span><span class="nw">也不要從</span> <span class="nw">0.3 秒開始狂誤報。</span></p>
     </div>
 
     <div class="callout" style="margin-top: 24px;">
-      <div class="callout-tag">🎓 章節重點</div>
-      <div class="callout-title">系統不會動，先檢查這三個地方</div>
-      <p><strong>① 自動化規則本身寫對了嗎？</strong>（觸發條件、目標設備、動作）</p>
-      <p><strong>② 設備的進階偵測選項打開了嗎？</strong>（久留 / 久離 / 特定回報事件）</p>
-      <p><strong>③ 觸發延遲時間設得合理嗎？</strong>（不會卡住事件、也不會誤報）</p>
-      <p style="margin-top: 12px; color: var(--ink); font-weight: 600;">→ 90% 的「規則不動」問題都在 ② 和 ③，不是規則本身。</p>
+      <div class="callout-tag nw">🎓 章節重點</div>
+      <div class="callout-title nw">系統不會動，先檢查這三個地方</div>
+      <p><strong class="nw">① 自動化規則本身寫對了嗎？</strong><span class="nw">（觸發條件、</span><span class="nw">目標設備、動作）</span></p>
+      <p><strong><span class="nw">② 設備的進階</span><span class="nw">偵測選項</span><span class="nw">打開了嗎？</span></strong><span class="nw">（久留 /</span> <span class="nw">久離 /</span> <span class="nw">特定回報事件）</span></p>
+      <p><strong class="nw">③ 觸發延遲時間設得合理嗎？</strong><span class="nw">（不會卡住事件、</span><span class="nw">也不會誤報）</span></p>
+      <p style="margin-top: 12px; color: var(--ink); font-weight: 600;">→ <span class="nw">90% 的「規則不動」問題都在</span> <span class="nw">② 和</span> <span class="nw">③，不是規則本身。</span></p>
     </div>
   </section>
   <section id="products">
-    <div class="section-num">03 / Products — 我們會用到的設備</div>
-    <h2>磊星 Z-Wave<br>設備清單</h2>
+    <div class="section-num">03 / Products — <span class="nw">我們會用到的設備</span></div>
+    <h2 data-lb-ok><span class="nw">磊星 Z-Wave</span> <br class="lb"><span class="nw">設備清單</span></h2>
     <div class="divider"></div>
 
-    <p class="lead">下面是這套課程會用到的全部產品。每個都標註了<strong>角色（感測 / 控制 / 通知 / 主機）</strong>和關鍵特性。</p>
+    <p class="lead"><span class="nw">下面是這套</span><span class="nw">課程會用到的</span><span class="nw">全部產品。</span><span class="nw">每個都標註了</span><strong><span class="nw">角色（感測 /</span> <span class="nw">控制 /</span> <span class="nw">通知 /</span> <span class="nw">主機）</span></strong><span class="nw">和關鍵特性。</span></p>
 
-    <h3 style="margin-top: 40px; padding-bottom: 12px; border-bottom: 2px solid var(--ink);">▎ 主機 — 整套系統的核心</h3>
+    <h3 class="nw" style="margin-top: 40px; padding-bottom: 12px; border-bottom: 2px solid var(--ink);">▎ 主機 — 整套系統的核心</h3>
     <div class="product-grid">
       <div class="product-card">
         <div class="product-img-wrap">
@@ -1883,14 +1905,14 @@ p {
         <div class="product-body">
           <span class="product-tag accent">主機</span>
           <div class="product-cat">Mini Gateway</div>
-          <div class="product-name">智慧主機</div>
-          <div class="product-desc">Z-Wave 系統的中樞。所有感測器、控制器都先接到主機，由主機統一管理規則與推播。斷網仍可在內網運作。</div>
-          <div class="product-spec">Ø72 × 26 mm · TYPE-C 5V · 30M</div>
+          <div class="product-name nw">智慧主機</div>
+          <div class="product-desc"><span class="nw">Z-Wave 系統的中樞。</span><span class="nw">所有感測器、</span><span class="nw">控制器都先接到主機，</span><span class="nw">由主機統一</span><span class="nw">管理規則與推播。</span><span class="nw">斷網仍可在內網運作。</span></div>
+          <div class="product-spec"><span class="nw">Ø72 × 26 mm ·</span> <span class="nw">TYPE-C 5V ·</span> <span class="nw">30M</span></div>
         </div>
       </div>
     </div>
 
-    <h3 style="margin-top: 48px; padding-bottom: 12px; border-bottom: 2px solid var(--ink);">▎ 感測器 — 讓系統「看到」事情發生</h3>
+    <h3 data-lb-ok style="margin-top: 48px; padding-bottom: 12px; border-bottom: 2px solid var(--ink);"><span class="nw">▎ 感測器 —</span> <span class="nw">讓系統「看到」事情發生</span></h3>
     <div class="product-grid">
       <div class="product-card">
         <div class="product-img-wrap">
@@ -1899,9 +1921,9 @@ p {
         <div class="product-body">
           <span class="product-tag">感測</span>
           <div class="product-cat">mmWave Presence</div>
-          <div class="product-name">毫米波存在感測器</div>
-          <div class="product-desc">不是「移動感測」而是「存在感測」—— 即使長輩坐著不動也能持續判斷在不在場。能設「久留」「久離」兩種狀態。</div>
-          <div class="product-spec">感應 8M · AC 5V · 含小夜燈</div>
+          <div class="product-name nw">毫米波存在感測器</div>
+          <div class="product-desc"><span class="nw">不是「移動感測」</span><span class="nw">而是「存在感測」——</span> <span class="nw">即使長輩</span><span class="nw">坐著不動</span><span class="nw">也能持續</span><span class="nw">判斷在不在場。</span><span class="nw">能設「久留」「久離」</span><span class="nw">兩種狀態。</span></div>
+          <div class="product-spec"><span class="nw">感應 8M</span> · AC 5V · <span class="nw">含小夜燈</span></div>
         </div>
       </div>
 
@@ -1912,9 +1934,9 @@ p {
         <div class="product-body">
           <span class="product-tag">感測</span>
           <div class="product-cat">4-in-1 PIR</div>
-          <div class="product-name">四合一紅外線感測器</div>
-          <div class="product-desc">同時偵測：人體動態、溫度、濕度、照度。適合掛在通道口，偵測「進入」事件（例如進廚房）。</div>
-          <div class="product-spec">CR123A · 360° 偵測 · 30M</div>
+          <div class="product-name nw">四合一紅外線感測器</div>
+          <div class="product-desc"><span class="nw">同時偵測：</span><span class="nw">人體動態、溫度、濕度、照度。</span><span class="nw">適合掛在通道口，</span><span class="nw">偵測「進入」</span><span class="nw">事件（例如進廚房）。</span></div>
+          <div class="product-spec">CR123A · <span class="nw">360° 偵測 ·</span> 30M</div>
         </div>
       </div>
 
@@ -1925,9 +1947,9 @@ p {
         <div class="product-body">
           <span class="product-tag">感測</span>
           <div class="product-cat">2-in-1 Arrival</div>
-          <div class="product-name">二合一到達感測器</div>
-          <div class="product-desc">隨身攜帶（掛頸 / 衣物 / 輪椅），可偵測使用者「到達 / 離開」特定區域，並內建一鍵求助按鈕。</div>
-          <div class="product-spec">CR2032 · 42×48×11 mm · 隨身</div>
+          <div class="product-name nw">二合一到達感測器</div>
+          <div class="product-desc"><span class="nw">隨身攜帶（掛頸 /</span> <span class="nw">衣物 /</span> <span class="nw">輪椅），可偵測使用者「到達 /</span> <span class="nw">離開」特定區域，</span><span class="nw">並內建一鍵求助按鈕。</span></div>
+          <div class="product-spec">CR2032 · 42×48×11 mm · <span class="nw">隨身</span></div>
         </div>
       </div>
 
@@ -1938,9 +1960,9 @@ p {
         <div class="product-body">
           <span class="product-tag">感測</span>
           <div class="product-cat">Door / Window</div>
-          <div class="product-name">門窗感應器</div>
-          <div class="product-desc">磁簧開關偵測門 / 窗 / 抽屜 / 櫥櫃的開合狀態。可延伸第二個磁簧開關，一台監控兩道門。</div>
-          <div class="product-spec">CR123A · 防拆 · 98×25×21 mm</div>
+          <div class="product-name nw">門窗感應器</div>
+          <div class="product-desc"><span class="nw">磁簧開關偵測門 /</span> <span class="nw">窗 /</span> <span class="nw">抽屜 /</span> <span class="nw">櫥櫃的開合狀態。</span><span class="nw">可延伸第二個磁簧開關，</span><span class="nw">一台監控兩道門。</span></div>
+          <div class="product-spec">CR123A · <span class="nw">防拆 ·</span> 98×25×21 mm</div>
         </div>
       </div>
 
@@ -1951,9 +1973,9 @@ p {
         <div class="product-body">
           <span class="product-tag">感測</span>
           <div class="product-cat">Water Leak</div>
-          <div class="product-name">漏水偵測器</div>
-          <div class="product-desc">金屬探針接觸液體就立刻通報。含 2 公尺線材，可放置浴室、廚房、陽台、地下室。</div>
-          <div class="product-spec">CR123A · 防拆 · 多水質適用</div>
+          <div class="product-name nw">漏水偵測器</div>
+          <div class="product-desc"><span class="nw">金屬探針</span><span class="nw">接觸液體就</span><span class="nw">立刻通報。含</span> <span class="nw">2 公尺線材，</span><span class="nw">可放置浴室、廚房、陽台、</span><span class="nw">地下室。</span></div>
+          <div class="product-spec">CR123A · <span class="nw">防拆 ·</span> <span class="nw">多水質適用</span></div>
         </div>
       </div>
 
@@ -1964,14 +1986,14 @@ p {
         <div class="product-body">
           <span class="product-tag">感測</span>
           <div class="product-cat">Vibration</div>
-          <div class="product-name">震動感測器</div>
-          <div class="product-desc">偵測震動，靈敏度可調。安裝在門、窗、保險箱、櫃子上，偵測可疑撬動或撞擊。</div>
-          <div class="product-spec">CR123A · 防拆 · 靈敏度可調</div>
+          <div class="product-name nw">震動感測器</div>
+          <div class="product-desc"><span class="nw">偵測震動，</span><span class="nw">靈敏度可調。</span><span class="nw">安裝在門、窗、</span><span class="nw">保險箱、</span><span class="nw">櫃子上，</span><span class="nw">偵測可疑撬動或撞擊。</span></div>
+          <div class="product-spec">CR123A · <span class="nw">防拆 ·</span> <span class="nw">靈敏度可調</span></div>
         </div>
       </div>
     </div>
 
-    <h3 style="margin-top: 48px; padding-bottom: 12px; border-bottom: 2px solid var(--ink);">▎ 控制器 — 讓系統「動作」</h3>
+    <h3 class="nw" style="margin-top: 48px; padding-bottom: 12px; border-bottom: 2px solid var(--ink);">▎ 控制器 — 讓系統「動作」</h3>
     <div class="product-grid">
       <div class="product-card">
         <div class="product-img-wrap">
@@ -1980,14 +2002,14 @@ p {
         <div class="product-body">
           <span class="product-tag">控制</span>
           <div class="product-cat">Smart Plug</div>
-          <div class="product-name">智慧插座</div>
-          <div class="product-desc">把任何傳統電器（電扇、電燈、電熱毯）變成可遠端開關。<strong>有電源 → 同時擔任 Mesh 中繼節點</strong>。</div>
-          <div class="product-spec">15A / 90~230V · 電流偵測</div>
+          <div class="product-name nw">智慧插座</div>
+          <div class="product-desc"><span class="nw">把任何傳統電器（電扇、電燈、</span><span class="nw">電熱毯）變成可</span><span class="nw">遠端開關。</span><strong><span class="nw">有電源 →</span> <span class="nw">同時擔任</span> <span class="nw">Mesh 中繼節點</span></strong>。</div>
+          <div class="product-spec">15A / 90~230V · <span class="nw">電流偵測</span></div>
         </div>
       </div>
     </div>
 
-    <h3 style="margin-top: 48px; padding-bottom: 12px; border-bottom: 2px solid var(--ink);">▎ 通知器 — 讓人「知道」</h3>
+    <h3 class="nw" style="margin-top: 48px; padding-bottom: 12px; border-bottom: 2px solid var(--ink);">▎ 通知器 — 讓人「知道」</h3>
     <div class="product-grid">
       <div class="product-card">
         <div class="product-img-wrap">
@@ -1996,9 +2018,9 @@ p {
         <div class="product-body">
           <span class="product-tag">通知</span>
           <div class="product-cat">Smart Chime</div>
-          <div class="product-name">智慧情境鈴</div>
-          <div class="product-desc">多組可選鈴聲（支援 WAV 上傳）。<strong>不同事件用不同音樂</strong>，讓家裡的人一聽就知道發生什麼。</div>
-          <div class="product-spec">3×AA · 90×90×33 mm · 隨處放</div>
+          <div class="product-name nw">智慧情境鈴</div>
+          <div class="product-desc"><span class="nw">多組可選鈴聲（支援</span> <span class="nw">WAV 上傳）。</span><strong class="nw">不同事件用不同音樂</strong>，<span class="nw">讓家裡的人</span><span class="nw">一聽就知道</span><span class="nw">發生什麼。</span></div>
+          <div class="product-spec">3×AA · 90×90×33 mm · <span class="nw">隨處放</span></div>
         </div>
       </div>
 
@@ -2009,9 +2031,9 @@ p {
         <div class="product-body">
           <span class="product-tag">通知</span>
           <div class="product-cat">Indoor Siren</div>
-          <div class="product-name">室內警報器</div>
-          <div class="product-desc">同時聲響 + 閃光警示。比情境鈴更激烈，用於闖入、火警等明確安防事件。</div>
-          <div class="product-spec">4×AA / Type-C · 116×77×40 mm</div>
+          <div class="product-name nw">室內警報器</div>
+          <div class="product-desc"><span class="nw">同時聲響 +</span> <span class="nw">閃光警示。</span><span class="nw">比情境鈴更激烈，</span><span class="nw">用於闖入、</span><span class="nw">火警等明確安防事件。</span></div>
+          <div class="product-spec"><span class="nw">4×AA / Type-C ·</span> <span class="nw">116×77×40 mm</span></div>
         </div>
       </div>
 
@@ -2022,57 +2044,57 @@ p {
         <div class="product-body">
           <span class="product-tag">通知</span>
           <div class="product-cat">SOS Button</div>
-          <div class="product-name">緊急求助鈴</div>
-          <div class="product-desc">大按鈕、防潑水。固定在牆面（床頭、馬桶旁），長輩按下後立刻觸發推播或情境鈴。</div>
-          <div class="product-spec">2×AA · Ø71×39 mm · 防潑水</div>
+          <div class="product-name nw">緊急求助鈴</div>
+          <div class="product-desc"><span class="nw">大按鈕、</span><span class="nw">防潑水。</span><span class="nw">固定在牆面（床頭、</span><span class="nw">馬桶旁），</span><span class="nw">長輩按下後</span><span class="nw">立刻觸發推播或</span><span class="nw">情境鈴。</span></div>
+          <div class="product-spec">2×AA · Ø71×39 mm · <span class="nw">防潑水</span></div>
         </div>
       </div>
     </div>
 
     <div class="callout" style="margin-top: 40px;">
-      <div class="callout-tag">📋 角色記憶法</div>
-      <div class="callout-title">產品分四類，配對自然就會</div>
-      <p><strong>感測器</strong>（看到事情）+ <strong>控制器</strong>（讓電器動作）<strong>= 自動化</strong></p>
-      <p><strong>感測器</strong>（看到事情）+ <strong>通知器</strong>（讓人知道）<strong>= 提醒</strong></p>
-      <p><strong>感測器</strong>（看到事情）+ <strong>主機推播</strong>（讓遠方知道）<strong>= 安防</strong></p>
+      <div class="callout-tag nw">📋 角色記憶法</div>
+      <div class="callout-title nw">產品分四類，配對自然就會</div>
+      <p><strong class="nw">感測器</strong><span class="nw">（看到事情）+</span> <strong class="nw">控制器</strong><span class="nw">（讓電器動作）</span><strong class="nw">= 自動化</strong></p>
+      <p><strong class="nw">感測器</strong><span class="nw">（看到事情）+</span> <strong class="nw">通知器</strong><span class="nw">（讓人知道）</span><strong class="nw">= 提醒</strong></p>
+      <p><strong class="nw">感測器</strong><span class="nw">（看到事情）+</span> <strong class="nw">主機推播</strong><span class="nw">（讓遠方知道）</span><strong class="nw">= 安防</strong></p>
     </div>
   </section>
 
   <!-- ===== 情境解答 ===== -->
   <section id="answers">
-    <div class="section-num">04 / Answers — 10 大情境配置解答</div>
-    <h2>把前面 10 題<br>逐一拆解</h2>
+    <div class="section-num">04 / Answers — <span class="nw">10 大情境配置解答</span></div>
+    <h2 data-lb-ok><span class="nw">把前面 10 題</span><br class="lb"><span class="nw">逐一拆解</span></h2>
     <div class="divider"></div>
 
-    <p class="lead">每個情境會說明：<strong>① 用什麼設備、② 動作流程、③ 用推播還是情境鈴、④ 是否綁安防</strong>。</p>
+    <p class="lead"><span class="nw">每個情境會說明：</span><strong><span class="nw">① 用什麼設備、②</span> <span class="nw">動作流程、③</span> <span class="nw">用推播還是情境鈴、④</span> <span class="nw">是否綁安防</span></strong>。</p>
 
     <!-- 情境 1 -->
     <div class="scenario-block" style="margin-top: 32px;">
       <div class="scenario-header">
         <div class="scenario-num">01</div>
         <div class="scenario-title-wrap">
-          <div class="scenario-title">長輩到客廳 → 自動開電扇</div>
-          <div class="scenario-meta">SCENARIO · LIVING ROOM · COMFORT</div>
+          <div class="scenario-title" data-lb-ok><span class="nw">長輩到客廳 →</span> <span class="nw">自動開電扇</span></div>
+          <div class="scenario-meta"><span class="nw">SCENARIO ·</span> <span class="nw">LIVING ROOM ·</span> <span class="nw">COMFORT</span></div>
         </div>
         <span class="notify-badge auto">純自動化</span>
       </div>
       <div class="scenario-body">
         <div class="scenario-col">
-          <h5>使用設備</h5>
-          <p>① <strong>毫米波存在感測器</strong>（裝在客廳沙發附近）<br>② <strong>智慧插座</strong>（接電扇）</p>
-          <h5 style="margin-top: 18px;">為什麼用毫米波？</h5>
-          <p>長輩坐著看電視動作很小，PIR 紅外線可能會誤判「沒人」而把電扇關掉。毫米波偵測呼吸與微動，靜坐也認得出在場。</p>
+          <h5 class="nw">使用設備</h5>
+          <p>① <strong class="nw">毫米波存在感測器</strong><span class="nw">（裝在客廳沙發附近）</span><br>② <strong class="nw">智慧插座</strong><span class="nw">（接電扇）</span></p>
+          <h5 class="nw" style="margin-top: 18px;">為什麼用毫米波？</h5>
+          <p><span class="nw">長輩坐著</span><span class="nw">看電視動作很小，</span><span class="nw">PIR</span> <span class="nw">紅外線可能會</span><span class="nw">誤判「沒人」</span><span class="nw">而把電扇關掉。</span><span class="nw">毫米波偵測</span><span class="nw">呼吸與微動，</span><span class="nw">靜坐也認得出在場。</span></p>
         </div>
         <div class="scenario-col">
-          <h5>動作流程</h5>
+          <h5 class="nw">動作流程</h5>
           <ol class="flow-steps">
-            <li>毫米波感測器偵測到客廳「有人在場」</li>
-            <li>主機收到訊號，比對自動化規則</li>
-            <li>主機指令智慧插座 ON</li>
-            <li>電扇自動運轉</li>
+            <li><span class="nw">毫米波感測器</span><span class="nw">偵測到客廳「有人在場」</span></li>
+            <li class="nw">主機收到訊號，比對自動化規則</li>
+            <li class="nw">主機指令智慧插座 ON</li>
+            <li class="nw">電扇自動運轉</li>
           </ol>
-          <h5 style="margin-top: 18px;">通知 / 安防？</h5>
-          <p style="font-size: 14px;">不需要任何通知，純便利功能。<strong>不綁安防</strong>，無論安防模式為何，這個自動化都會跑。</p>
+          <h5 class="nw" style="margin-top: 18px;">通知 / 安防？</h5>
+          <p style="font-size: 14px;"><span class="nw">不需要任何通知，</span><span class="nw">純便利功能。</span><strong class="nw">不綁安防</strong>，<span class="nw">無論安防模式為何，</span><span class="nw">這個自動化都會跑。</span></p>
         </div>
       </div>
     </div>
@@ -2082,28 +2104,28 @@ p {
       <div class="scenario-header">
         <div class="scenario-num">02</div>
         <div class="scenario-title-wrap">
-          <div class="scenario-title">長輩離開客廳 → 自動關電扇</div>
-          <div class="scenario-meta">SCENARIO · LIVING ROOM · ENERGY SAVING</div>
+          <div class="scenario-title" data-lb-ok><span class="nw">長輩離開客廳 →</span> <span class="nw">自動關電扇</span></div>
+          <div class="scenario-meta"><span class="nw">SCENARIO ·</span> <span class="nw">LIVING ROOM ·</span> <span class="nw">ENERGY SAVING</span></div>
         </div>
         <span class="notify-badge auto">純自動化</span>
       </div>
       <div class="scenario-body">
         <div class="scenario-col">
-          <h5>使用設備</h5>
-          <p>① <strong>毫米波存在感測器</strong>（同上一台）<br>② <strong>智慧插座</strong>（同上一台）</p>
-          <h5 style="margin-top: 18px;">關鍵設定：「久離」</h5>
-          <p>不是「沒看到人就立刻關」，而是設定<strong>連續 N 分鐘沒偵測到人才關</strong>（例如 5 分鐘）。避免長輩去廁所兩分鐘回來電扇就被關掉的窘況。</p>
+          <h5 class="nw">使用設備</h5>
+          <p>① <strong class="nw">毫米波存在感測器</strong><span class="nw">（同上一台）</span><br>② <strong class="nw">智慧插座</strong><span class="nw">（同上一台）</span></p>
+          <h5 class="nw" style="margin-top: 18px;">關鍵設定：「久離」</h5>
+          <p><span class="nw">不是「沒看到人就立刻關」，</span><span class="nw">而是設定</span><strong class="nw">連續 N 分鐘沒偵測到人才關</strong><span class="nw">（例如</span> <span class="nw">5 分鐘）。避免長輩去</span><span class="nw">廁所兩分鐘</span><span class="nw">回來電扇就被</span><span class="nw">關掉的窘況。</span></p>
         </div>
         <div class="scenario-col">
-          <h5>動作流程</h5>
+          <h5 class="nw">動作流程</h5>
           <ol class="flow-steps">
-            <li>毫米波連續 5 分鐘偵測「無人在場」</li>
-            <li>主機觸發「久離」事件</li>
-            <li>主機指令智慧插座 OFF</li>
-            <li>電扇自動關閉，省電</li>
+            <li><span class="nw">毫米波連續</span> <span class="nw">5 分鐘偵測「無人在場」</span></li>
+            <li class="nw">主機觸發「久離」事件</li>
+            <li class="nw">主機指令智慧插座 OFF</li>
+            <li class="nw">電扇自動關閉，省電</li>
           </ol>
-          <h5 style="margin-top: 18px;">通知 / 安防？</h5>
-          <p style="font-size: 14px;">同樣不需通知，<strong>不綁安防</strong>。和情境 1 是同一條規則的反向觸發。</p>
+          <h5 class="nw" style="margin-top: 18px;">通知 / 安防？</h5>
+          <p style="font-size: 14px;"><span class="nw">同樣不需通知，</span><strong class="nw">不綁安防</strong>。<span class="nw">和情境</span> <span class="nw">1 是同一條</span><span class="nw">規則的反向觸發。</span></p>
         </div>
       </div>
     </div>
@@ -2113,28 +2135,28 @@ p {
       <div class="scenario-header">
         <div class="scenario-num">03</div>
         <div class="scenario-title-wrap">
-          <div class="scenario-title">長輩進入廚房 → 播放情境鈴</div>
-          <div class="scenario-meta">SCENARIO · KITCHEN · SAFETY ALERT</div>
+          <div class="scenario-title" data-lb-ok><span class="nw">長輩進入廚房 →</span> <span class="nw">播放情境鈴</span></div>
+          <div class="scenario-meta"><span class="nw">SCENARIO ·</span> <span class="nw">KITCHEN ·</span> <span class="nw">SAFETY ALERT</span></div>
         </div>
         <span class="notify-badge bell">情境鈴</span>
       </div>
       <div class="scenario-body">
         <div class="scenario-col">
-          <h5>使用設備</h5>
-          <p>① <strong>四合一紅外線感測器</strong>（裝廚房門口上方）<br>② <strong>智慧情境鈴</strong>（裝在外勞 / 看護休息區）</p>
-          <h5 style="margin-top: 18px;">為什麼用四合一而不是毫米波？</h5>
-          <p>「進入」事件只需要偵測<strong>移動經過</strong>，不需要持續判斷在場。PIR 反應快、價格低，更適合通道偵測。</p>
+          <h5 class="nw">使用設備</h5>
+          <p>① <strong class="nw">四合一紅外線感測器</strong><span class="nw">（裝廚房門口上方）</span><br>② <strong class="nw">智慧情境鈴</strong><span class="nw">（裝在外勞 /</span> <span class="nw">看護休息區）</span></p>
+          <h5 class="nw" style="margin-top: 18px;">為什麼用四合一而不是毫米波？</h5>
+          <p><span class="nw">「進入」事件只需要偵測</span><strong class="nw">移動經過</strong>，<span class="nw">不需要持續判斷在場。</span><span class="nw">PIR</span> <span class="nw">反應快、</span><span class="nw">價格低，</span><span class="nw">更適合通道偵測。</span></p>
         </div>
         <div class="scenario-col">
-          <h5>動作流程</h5>
+          <h5 class="nw">動作流程</h5>
           <ol class="flow-steps">
-            <li>四合一偵測到廚房門口有人移動</li>
-            <li>主機觸發自動化規則</li>
-            <li>情境鈴播放「廚房警示」鈴聲</li>
-            <li>看護聽到聲音趕往廚房</li>
+            <li class="nw">四合一偵測到廚房門口有人移動</li>
+            <li class="nw">主機觸發自動化規則</li>
+            <li class="nw">情境鈴播放「廚房警示」鈴聲</li>
+            <li class="nw">看護聽到聲音趕往廚房</li>
           </ol>
-          <h5 style="margin-top: 18px;">通知 / 安防？</h5>
-          <p style="font-size: 14px;">用<strong>情境鈴</strong>不用推播 —— 看護就在家裡，當下處理最快。<strong>不綁安防</strong>，這是日常照護規則。</p>
+          <h5 class="nw" style="margin-top: 18px;">通知 / 安防？</h5>
+          <p style="font-size: 14px;"><span class="nw">用</span><strong class="nw">情境鈴</strong><span class="nw">不用推播 ——</span> <span class="nw">看護就在家裡，</span><span class="nw">當下處理最快。</span><strong class="nw">不綁安防</strong>，<span class="nw">這是日常照護規則。</span></p>
         </div>
       </div>
     </div>
@@ -2144,29 +2166,29 @@ p {
       <div class="scenario-header">
         <div class="scenario-num">04</div>
         <div class="scenario-title-wrap">
-          <div class="scenario-title">浴室淹水 → 播放情境鈴（同時建議推播）</div>
-          <div class="scenario-meta">SCENARIO · BATHROOM · EMERGENCY</div>
+          <div class="scenario-title" data-lb-ok><span class="nw">浴室淹水 →</span> <span class="nw">播放情境鈴</span><span class="nw">（同時建議推播）</span></div>
+          <div class="scenario-meta"><span class="nw">SCENARIO ·</span> <span class="nw">BATHROOM ·</span> <span class="nw">EMERGENCY</span></div>
         </div>
         <span class="notify-badge bell">情境鈴</span>
         <span class="notify-badge push" style="margin-left: 6px;">+ 推播</span>
       </div>
       <div class="scenario-body">
         <div class="scenario-col">
-          <h5>使用設備</h5>
-          <p>① <strong>漏水偵測器</strong>（探針放浴室地面最低點）<br>② <strong>智慧情境鈴</strong></p>
-          <h5 style="margin-top: 18px;">這個情境特別重要</h5>
-          <p>淹水會造成電器短路、樓下天花板損壞、長輩滑倒。<strong>當下與遠方都要知道</strong>，所以情境鈴 + 推播都要設。</p>
+          <h5 class="nw">使用設備</h5>
+          <p>① <strong class="nw">漏水偵測器</strong><span class="nw">（探針放浴室地面最低點）</span><br>② <strong class="nw">智慧情境鈴</strong></p>
+          <h5 class="nw" style="margin-top: 18px;">這個情境特別重要</h5>
+          <p><span class="nw">淹水會造成電器短路、</span><span class="nw">樓下天花板損壞、</span><span class="nw">長輩滑倒。</span><strong class="nw">當下與遠方都要知道</strong>，<span class="nw">所以情境鈴 +</span> <span class="nw">推播都要設。</span></p>
         </div>
         <div class="scenario-col">
-          <h5>動作流程</h5>
+          <h5 class="nw">動作流程</h5>
           <ol class="flow-steps">
-            <li>探針接觸到積水</li>
-            <li>主機立刻廣播事件</li>
-            <li>情境鈴播放「緊急」鈴聲（家人立刻處理）</li>
-            <li>同時推播給屋主手機（在外的子女知道）</li>
+            <li class="nw">探針接觸到積水</li>
+            <li class="nw">主機立刻廣播事件</li>
+            <li><span class="nw">情境鈴播放「緊急」</span><span class="nw">鈴聲（家人立刻處理）</span></li>
+            <li><span class="nw">同時推播給</span><span class="nw">屋主手機（在外的子女知道）</span></li>
           </ol>
-          <h5 style="margin-top: 18px;">通知 / 安防？</h5>
-          <p style="font-size: 14px;">建議<strong>納入安防</strong> —— 居家警戒、外出警戒都應該保留漏水偵測，這是 24 小時都該警戒的項目。</p>
+          <h5 class="nw" style="margin-top: 18px;">通知 / 安防？</h5>
+          <p style="font-size: 14px;"><span class="nw">建議</span><strong class="nw">納入安防</strong><span class="nw"> —— 居家警戒、</span><span class="nw">外出警戒</span><span class="nw">都應該保留</span><span class="nw">漏水偵測，這是</span> <span class="nw">24 小時都該警戒的項目。</span></p>
         </div>
       </div>
     </div>
@@ -2176,28 +2198,28 @@ p {
       <div class="scenario-header">
         <div class="scenario-num">05</div>
         <div class="scenario-title-wrap">
-          <div class="scenario-title">大門 / 櫥櫃打開 → 播放情境鈴</div>
-          <div class="scenario-meta">SCENARIO · DOOR · MONITORING</div>
+          <div class="scenario-title" data-lb-ok><span class="nw">大門 /</span> <span class="nw">櫥櫃打開 →</span> <span class="nw">播放情境鈴</span></div>
+          <div class="scenario-meta"><span class="nw">SCENARIO ·</span> <span class="nw">DOOR ·</span> <span class="nw">MONITORING</span></div>
         </div>
         <span class="notify-badge bell">情境鈴</span>
       </div>
       <div class="scenario-body">
         <div class="scenario-col">
-          <h5>使用設備</h5>
-          <p>① <strong>門窗感應器</strong>（裝在大門 / 特定櫥櫃）<br>② <strong>智慧情境鈴</strong></p>
-          <h5 style="margin-top: 18px;">場景區分</h5>
-          <p><strong>大門</strong>：失智長輩可能自己開門外出 → 情境鈴提醒看護<br><strong>櫥櫃</strong>：長輩可能誤食藥品 / 翻找危險物 → 情境鈴提醒看護</p>
+          <h5 class="nw">使用設備</h5>
+          <p>① <strong class="nw">門窗感應器</strong><span class="nw">（裝在大門 /</span> <span class="nw">特定櫥櫃）</span><br>② <strong class="nw">智慧情境鈴</strong></p>
+          <h5 class="nw" style="margin-top: 18px;">場景區分</h5>
+          <p><strong class="nw">大門</strong>：<span class="nw">失智長輩</span><span class="nw">可能自己</span><span class="nw">開門外出 →</span> <span class="nw">情境鈴提醒看護</span><br><strong class="nw">櫥櫃</strong>：<span class="nw">長輩可能誤食藥品 /</span> <span class="nw">翻找危險物 →</span> <span class="nw">情境鈴提醒看護</span></p>
         </div>
         <div class="scenario-col">
-          <h5>動作流程</h5>
+          <h5 class="nw">動作流程</h5>
           <ol class="flow-steps">
-            <li>門 / 櫥櫃被打開（磁簧分離）</li>
-            <li>感應器立刻通報主機</li>
-            <li>情境鈴播放對應鈴聲（門 vs 櫥櫃用不同音樂）</li>
-            <li>看護判斷狀況、前往處理</li>
+            <li class="nw">門 / 櫥櫃被打開（磁簧分離）</li>
+            <li class="nw">感應器立刻通報主機</li>
+            <li><span class="nw">情境鈴播放</span><span class="nw">對應鈴聲（門</span> <span class="nw">vs 櫥櫃用不同音樂）</span></li>
+            <li class="nw">看護判斷狀況、前往處理</li>
           </ol>
-          <h5 style="margin-top: 18px;">通知 / 安防？</h5>
-          <p style="font-size: 14px;">大門可<strong>納入安防</strong>（外出警戒時推播 = 防盜），但日常照護用<strong>情境鈴</strong>即可。</p>
+          <h5 class="nw" style="margin-top: 18px;">通知 / 安防？</h5>
+          <p style="font-size: 14px;"><span class="nw">大門可</span><strong class="nw">納入安防</strong><span class="nw">（外出警戒時推播 =</span> <span class="nw">防盜），但日常照護用</span><span class="nw"><strong class="nw">情境鈴</strong>即可。</span></p>
         </div>
       </div>
     </div>
@@ -2207,28 +2229,28 @@ p {
       <div class="scenario-header">
         <div class="scenario-num">06</div>
         <div class="scenario-title-wrap">
-          <div class="scenario-title">長輩在浴廁停留太久 → 播放情境鈴</div>
-          <div class="scenario-meta">SCENARIO · BATHROOM · SAFETY</div>
+          <div class="scenario-title" data-lb-ok><span class="nw">長輩在浴廁停留太久 →</span> <span class="nw">播放情境鈴</span></div>
+          <div class="scenario-meta"><span class="nw">SCENARIO ·</span> <span class="nw">BATHROOM ·</span> <span class="nw">SAFETY</span></div>
         </div>
         <span class="notify-badge bell">情境鈴</span>
       </div>
       <div class="scenario-body">
         <div class="scenario-col">
-          <h5>使用設備</h5>
-          <p>① <strong>毫米波存在感測器</strong>（裝浴室天花板）<br>② <strong>智慧情境鈴</strong></p>
-          <h5 style="margin-top: 18px;">為什麼一定要毫米波？</h5>
-          <p>浴室是長輩最危險的空間（滑倒、心血管事件）。PIR 在長輩不動時會誤判「沒人」 —— 這時最危險。<strong>毫米波能持續確認在場</strong>，「久留」也才能正確觸發。</p>
+          <h5 class="nw">使用設備</h5>
+          <p>① <strong class="nw">毫米波存在感測器</strong><span class="nw">（裝浴室天花板）</span><br>② <strong class="nw">智慧情境鈴</strong></p>
+          <h5 class="nw" style="margin-top: 18px;">為什麼一定要毫米波？</h5>
+          <p><span class="nw">浴室是長輩最</span><span class="nw">危險的空間（滑倒、</span><span class="nw">心血管事件）。</span><span class="nw">PIR</span> <span class="nw">在長輩不動</span><span class="nw">時會誤判「沒人」 ——</span> <span class="nw">這時最危險。</span><strong class="nw">毫米波能持續確認在場</strong>，<span class="nw">「久留」也才能正確觸發。</span></p>
         </div>
         <div class="scenario-col">
-          <h5>動作流程</h5>
+          <h5 class="nw">動作流程</h5>
           <ol class="flow-steps">
-            <li>長輩進浴室，毫米波偵測「在場」</li>
-            <li>計時開始（例如設定 30 分鐘）</li>
-            <li>超過時間仍持續在場 → 觸發「久留」</li>
-            <li>情境鈴播放「浴室異常」鈴聲，看護立刻檢查</li>
+            <li class="nw">長輩進浴室，毫米波偵測「在場」</li>
+            <li class="nw">計時開始（例如設定 30 分鐘）</li>
+            <li><span class="nw">超過時間仍持續在場 →</span> <span class="nw">觸發「久留」</span></li>
+            <li><span class="nw">情境鈴播放「浴室異常」鈴聲，</span><span class="nw">看護立刻檢查</span></li>
           </ol>
-          <h5 style="margin-top: 18px;">通知 / 安防？</h5>
-          <p style="font-size: 14px;">建議用情境鈴。若家裡無人，可<strong>同時加推播</strong>給遠方家屬。<strong>不綁安防模式</strong>，要 24 小時運作。</p>
+          <h5 class="nw" style="margin-top: 18px;">通知 / 安防？</h5>
+          <p style="font-size: 14px;"><span class="nw">建議用情境鈴。</span><span class="nw">若家裡無人，可</span><strong class="nw">同時加推播</strong><span class="nw">給遠方家屬。</span><strong class="nw">不綁安防模式</strong>，<span class="nw">要</span> <span class="nw">24 小時運作。</span></p>
         </div>
       </div>
     </div>
@@ -2238,28 +2260,28 @@ p {
       <div class="scenario-header">
         <div class="scenario-num">07</div>
         <div class="scenario-title-wrap">
-          <div class="scenario-title">長輩離開特定樓層 → 播放情境鈴</div>
-          <div class="scenario-meta">SCENARIO · WANDERING PREVENTION</div>
+          <div class="scenario-title" data-lb-ok><span class="nw">長輩離開特定樓層 →</span> <span class="nw">播放情境鈴</span></div>
+          <div class="scenario-meta"><span class="nw">SCENARIO ·</span> <span class="nw">WANDERING PREVENTION</span></div>
         </div>
         <span class="notify-badge bell">情境鈴</span>
       </div>
       <div class="scenario-body">
         <div class="scenario-col">
-          <h5>使用設備</h5>
-          <p>① <strong>二合一到達感測器</strong>（長輩隨身配戴）<br>② <strong>智慧情境鈴</strong>（裝看護區）</p>
-          <h5 style="margin-top: 18px;">怎麼定義「離開樓層」？</h5>
-          <p>二合一感測器會偵測<strong>到達 / 離開</strong>主機訊號範圍。主機放在樓層中央 → 長輩走到樓梯口、超出訊號範圍 = 離開該樓層。</p>
+          <h5 class="nw">使用設備</h5>
+          <p>① <strong class="nw">二合一到達感測器</strong><span class="nw">（長輩隨身配戴）</span><br>② <strong class="nw">智慧情境鈴</strong><span class="nw">（裝看護區）</span></p>
+          <h5 class="nw" style="margin-top: 18px;">怎麼定義「離開樓層」？</h5>
+          <p><span class="nw">二合一感測器會偵測</span><strong class="nw">到達 / 離開</strong><span class="nw">主機訊號範圍。</span><span class="nw">主機放在樓層中央 →</span> <span class="nw">長輩走到樓梯口、</span><span class="nw">超出訊號範圍 =</span> <span class="nw">離開該樓層。</span></p>
         </div>
         <div class="scenario-col">
-          <h5>動作流程</h5>
+          <h5 class="nw">動作流程</h5>
           <ol class="flow-steps">
-            <li>長輩戴著感測器走出主機訊號範圍</li>
-            <li>主機判定「離開」事件</li>
-            <li>情境鈴播放「長輩外出」鈴聲</li>
-            <li>看護立刻去找人</li>
+            <li class="nw">長輩戴著感測器走出主機訊號範圍</li>
+            <li class="nw">主機判定「離開」事件</li>
+            <li class="nw">情境鈴播放「長輩外出」鈴聲</li>
+            <li class="nw">看護立刻去找人</li>
           </ol>
-          <h5 style="margin-top: 18px;">通知 / 安防？</h5>
-          <p style="font-size: 14px;">情境鈴為主，必要時加推播。針對失智長輩，<strong>不綁安防</strong>，要 24 小時保護。</p>
+          <h5 class="nw" style="margin-top: 18px;">通知 / 安防？</h5>
+          <p style="font-size: 14px;"><span class="nw">情境鈴為主，</span><span class="nw">必要時加推播。</span><span class="nw">針對失智長輩，</span><strong class="nw">不綁安防</strong>，<span class="nw">要</span> <span class="nw">24 小時保護。</span></p>
         </div>
       </div>
     </div>
@@ -2269,28 +2291,28 @@ p {
       <div class="scenario-header">
         <div class="scenario-num">08</div>
         <div class="scenario-title-wrap">
-          <div class="scenario-title">長輩按鈕呼叫外勞 → 播放情境鈴</div>
-          <div class="scenario-meta">SCENARIO · CALL FOR HELP</div>
+          <div class="scenario-title" data-lb-ok><span class="nw">長輩按鈕呼叫外勞 →</span> <span class="nw">播放情境鈴</span></div>
+          <div class="scenario-meta"><span class="nw">SCENARIO ·</span> <span class="nw">CALL FOR HELP</span></div>
         </div>
         <span class="notify-badge bell">情境鈴</span>
       </div>
       <div class="scenario-body">
         <div class="scenario-col">
-          <h5>使用設備</h5>
-          <p>① <strong>二合一到達感測器</strong>（隨身配戴）<br>② <strong>智慧情境鈴</strong>（外勞 / 看護休息區）</p>
-          <h5 style="margin-top: 18px;">為什麼不用緊急求助鈴？</h5>
-          <p>緊急求助鈴是<strong>固定在牆上</strong>（床頭、馬桶旁），長輩離開那個位置就用不到。二合一感測器是<strong>隨身按鈕</strong>，長輩走到哪都能呼叫。兩者可並用。</p>
+          <h5 class="nw">使用設備</h5>
+          <p>① <strong class="nw">二合一到達感測器</strong><span class="nw">（隨身配戴）</span><br>② <strong class="nw">智慧情境鈴</strong><span class="nw">（外勞 /</span> <span class="nw">看護休息區）</span></p>
+          <h5 class="nw" style="margin-top: 18px;">為什麼不用緊急求助鈴？</h5>
+          <p><span class="nw">緊急求助鈴是</span><strong class="nw">固定在牆上</strong><span class="nw">（床頭、馬桶旁），</span><span class="nw">長輩離開</span><span class="nw">那個位置</span><span class="nw">就用不到。</span><span class="nw">二合一感測器是</span><strong class="nw">隨身按鈕</strong>，<span class="nw">長輩走到哪都能呼叫。</span><span class="nw">兩者可並用。</span></p>
         </div>
         <div class="scenario-col">
-          <h5>動作流程</h5>
+          <h5 class="nw">動作流程</h5>
           <ol class="flow-steps">
-            <li>長輩按下隨身求助鈕</li>
-            <li>主機收到「按鈕事件」</li>
-            <li>情境鈴播放「呼叫」鈴聲</li>
-            <li>外勞立刻前往長輩位置</li>
+            <li class="nw">長輩按下隨身求助鈕</li>
+            <li class="nw">主機收到「按鈕事件」</li>
+            <li class="nw">情境鈴播放「呼叫」鈴聲</li>
+            <li class="nw">外勞立刻前往長輩位置</li>
           </ol>
-          <h5 style="margin-top: 18px;">通知 / 安防？</h5>
-          <p style="font-size: 14px;">情境鈴最直接。建議<strong>同時推播</strong>給家屬作為記錄（誰、什麼時間呼叫）。<strong>不綁安防</strong>。</p>
+          <h5 class="nw" style="margin-top: 18px;">通知 / 安防？</h5>
+          <p style="font-size: 14px;"><span class="nw">情境鈴最直接。建議</span><strong class="nw">同時推播</strong><span class="nw">給家屬作為記錄（誰、</span><span class="nw">什麼時間呼叫）。</span><strong class="nw">不綁安防</strong>。</p>
         </div>
       </div>
     </div>
@@ -2300,32 +2322,32 @@ p {
       <div class="scenario-header">
         <div class="scenario-num">09</div>
         <div class="scenario-title-wrap">
-          <div class="scenario-title">長輩在馬桶旁求救按鈕 → 播放情境鈴</div>
-          <div class="scenario-meta">SCENARIO · BATHROOM · SOS BUTTON</div>
+          <div class="scenario-title" data-lb-ok><span class="nw">長輩在馬桶旁</span><span class="nw">求救按鈕 →</span> <span class="nw">播放情境鈴</span></div>
+          <div class="scenario-meta"><span class="nw">SCENARIO ·</span> <span class="nw">BATHROOM ·</span> <span class="nw">SOS BUTTON</span></div>
         </div>
         <span class="notify-badge bell">情境鈴</span>
         <span class="notify-badge push" style="margin-left: 6px;">+ 推播</span>
       </div>
       <div class="scenario-body">
         <div class="scenario-col">
-          <h5>使用設備</h5>
-          <p>① <strong>緊急求助鈴</strong>（壁掛在馬桶旁低位）<br>② <strong>智慧情境鈴</strong>（裝看護休息區）</p>
-          <h5 style="margin-top: 18px;">為什麼裝在「低位」？</h5>
-          <p>長輩在浴廁最常發生的意外是<strong>跌倒在地</strong>。如果按鈕裝在牆面 1.5 公尺高，跌坐地上根本碰不到。<strong>馬桶旁低處（離地約 30-40 公分）</strong>才能讓人在最糟狀況下也能伸手按到。</p>
-          <h5 style="margin-top: 18px;">和情境 8 的差別</h5>
-          <p style="font-size: 14px;">情境 8 是「隨身按鈕」（二合一到達感測器） —— 走到哪都能按；本情境是「固定壁掛按鈕」 —— 大顆、防潑水、即使長輩沒戴項鍊也能用。<strong>兩者建議並存</strong>，互補使用。</p>
+          <h5 class="nw">使用設備</h5>
+          <p>① <strong class="nw">緊急求助鈴</strong><span class="nw">（壁掛在馬桶旁低位）</span><br>② <strong class="nw">智慧情境鈴</strong><span class="nw">（裝看護休息區）</span></p>
+          <h5 class="nw" style="margin-top: 18px;">為什麼裝在「低位」？</h5>
+          <p><span class="nw">長輩在浴廁</span><span class="nw">最常發生的</span><span class="nw">意外是</span><strong class="nw">跌倒在地</strong>。<span class="nw">如果按鈕裝在牆面</span> <span class="nw">1.5 公尺高，</span><span class="nw">跌坐地上根本碰不到。</span><strong><span class="nw">馬桶旁低處（離地約</span> <span class="nw">30-40 公分）</span></strong><span class="nw">才能讓人在</span><span class="nw">最糟狀況下</span><span class="nw">也能伸手按到。</span></p>
+          <h5 class="nw" style="margin-top: 18px;">和情境 8 的差別</h5>
+          <p style="font-size: 14px;"><span class="nw">情境</span> <span class="nw">8 是「隨身按鈕」</span><span class="nw">（二合一到達感測器） ——</span> <span class="nw">走到哪都能按；</span><span class="nw">本情境是「固定壁掛按鈕」 ——</span> <span class="nw">大顆、防潑水、</span><span class="nw">即使長輩沒戴</span><span class="nw">項鍊也能用。</span><strong class="nw">兩者建議並存</strong>，<span class="nw">互補使用。</span></p>
         </div>
         <div class="scenario-col">
-          <h5>動作流程</h5>
+          <h5 class="nw">動作流程</h5>
           <ol class="flow-steps">
-            <li>長輩在浴廁感到不適或跌倒</li>
-            <li>伸手按下馬桶旁的紅色大按鈕</li>
-            <li>主機收到求助事件</li>
-            <li>情境鈴播放「廁所求助」鈴聲</li>
-            <li>看護立刻衝進浴廁，同時推播家屬留底</li>
+            <li class="nw">長輩在浴廁感到不適或跌倒</li>
+            <li class="nw">伸手按下馬桶旁的紅色大按鈕</li>
+            <li class="nw">主機收到求助事件</li>
+            <li class="nw">情境鈴播放「廁所求助」鈴聲</li>
+            <li><span class="nw">看護立刻衝進浴廁，</span><span class="nw">同時推播家屬留底</span></li>
           </ol>
-          <h5 style="margin-top: 18px;">通知 / 安防？</h5>
-          <p style="font-size: 14px;"><strong>情境鈴 + 推播都建議開啟</strong>。求助按鈕代表已經發生明確事件，不只是預警，遠方家屬也應該知道。<strong>不綁安防</strong>，24 小時都要能用。</p>
+          <h5 class="nw" style="margin-top: 18px;">通知 / 安防？</h5>
+          <p style="font-size: 14px;"><strong class="nw">情境鈴 + 推播都建議開啟</strong>。<span class="nw">求助按鈕</span><span class="nw">代表已經</span><span class="nw">發生明確事件，</span><span class="nw">不只是預警，</span><span class="nw">遠方家屬也應該知道。</span><strong class="nw">不綁安防</strong>，<span class="nw">24 小時都要能用。</span></p>
         </div>
       </div>
     </div>
@@ -2335,52 +2357,52 @@ p {
       <div class="scenario-header">
         <div class="scenario-num">10</div>
         <div class="scenario-title-wrap">
-          <div class="scenario-title">大門玻璃 / 冰箱被「嘗試打開」 → 播放情境鈴</div>
-          <div class="scenario-meta">SCENARIO · VIBRATION · EARLY WARNING</div>
+          <div class="scenario-title" data-lb-ok><span class="nw">大門玻璃 /</span> <span class="nw">冰箱被「嘗試打開」 →</span> <span class="nw">播放情境鈴</span></div>
+          <div class="scenario-meta"><span class="nw">SCENARIO ·</span> <span class="nw">VIBRATION ·</span> <span class="nw">EARLY WARNING</span></div>
         </div>
         <span class="notify-badge bell">情境鈴</span>
       </div>
       <div class="scenario-body">
         <div class="scenario-col">
-          <h5>使用設備</h5>
-          <p>① <strong>震動感測器</strong>（貼在大門玻璃 / 冰箱門 / 抽屜上）<br>② <strong>智慧情境鈴</strong></p>
-          <h5 style="margin-top: 18px;">為什麼用震動而不是門窗感應？</h5>
-          <p>關鍵在「<strong style="color: var(--accent);">嘗試</strong>」這兩個字。門窗感應器要等門「打開」才會觸發，那時候人已經進去了。<strong>震動感測器在門被觸碰、撞擊、撬動的瞬間就先觸發</strong> —— 提早一步反應。</p>
-          <h5 style="margin-top: 18px;">兩種典型場景</h5>
-          <p style="font-size: 14px;"><strong>① 大門玻璃：</strong>小偷敲玻璃前手會先撞玻璃；震動先觸發，看護有時間反應。<br><strong>② 冰箱門：</strong>失智長輩半夜偷吃、糖尿病患者偷拿甜食、小孩偷喝飲料 —— 還沒拉開門，震動已經響了。</p>
+          <h5 class="nw">使用設備</h5>
+          <p>① <strong class="nw">震動感測器</strong><span class="nw">（貼在大門玻璃 /</span> <span class="nw">冰箱門 /</span> <span class="nw">抽屜上）</span><br>② <strong class="nw">智慧情境鈴</strong></p>
+          <h5 class="nw" style="margin-top: 18px;">為什麼用震動而不是門窗感應？</h5>
+          <p><span class="nw">關鍵在「</span><strong class="nw" style="color: var(--accent);">嘗試</strong>」<span class="nw">這兩個字。</span><span class="nw">門窗感應器要等門「打開」</span><span class="nw">才會觸發，</span><span class="nw">那時候人已經進去了。</span><strong><span class="nw">震動感測器在門被觸碰、撞擊、</span><span class="nw">撬動的瞬間就先觸發</span></strong><span class="nw"> —— 提早一步反應。</span></p>
+          <h5 class="nw" style="margin-top: 18px;">兩種典型場景</h5>
+          <p style="font-size: 14px;"><strong class="nw">① 大門玻璃：</strong><span class="nw">小偷敲玻璃前手會先撞玻璃；</span><span class="nw">震動先觸發，</span><span class="nw">看護有時間反應。</span><br><strong class="nw">② 冰箱門：</strong><span class="nw">失智長輩半夜偷吃、</span><span class="nw">糖尿病患者偷拿甜食、</span><span class="nw">小孩偷喝飲料 ——</span> <span class="nw">還沒拉開門，</span><span class="nw">震動已經響了。</span></p>
         </div>
         <div class="scenario-col">
-          <h5>動作流程</h5>
+          <h5 class="nw">動作流程</h5>
           <ol class="flow-steps">
-            <li>有人觸碰、撞擊、嘗試撬動安裝物</li>
-            <li>震動感測器偵測到震動（靈敏度可調）</li>
-            <li>主機收到事件</li>
-            <li>情境鈴播放對應鈴聲（玻璃 vs 冰箱用不同音樂）</li>
-            <li>看護或家人立刻過來查看 / 阻止</li>
+            <li class="nw">有人觸碰、撞擊、嘗試撬動安裝物</li>
+            <li><span class="nw">震動感測器</span><span class="nw">偵測到震動（靈敏度可調）</span></li>
+            <li class="nw">主機收到事件</li>
+            <li><span class="nw">情境鈴播放</span><span class="nw">對應鈴聲（玻璃</span> <span class="nw">vs 冰箱用不同音樂）</span></li>
+            <li class="nw">看護或家人立刻過來查看 / 阻止</li>
           </ol>
-          <h5 style="margin-top: 18px;">通知 / 安防？</h5>
-          <p style="font-size: 14px;">情境鈴為主。<strong>大門玻璃</strong>建議納入<strong>外出警戒</strong>，外出時觸發 → 同時推播給屋主（防侵入）。<strong>冰箱</strong>則純情境鈴即可。</p>
-          <h5 style="margin-top: 18px;">⚠ 靈敏度設定要小心</h5>
-          <p style="font-size: 13.5px; color: var(--ink-faint);">冰箱壓縮機運轉、樓上腳步、附近大車經過都會產生震動。一定要去設備設定頁<strong>調靈敏度</strong>並設足夠的「觸發回報延遲時間」，不然會狂誤報。</p>
+          <h5 class="nw" style="margin-top: 18px;">通知 / 安防？</h5>
+          <p style="font-size: 14px;"><span class="nw">情境鈴為主。</span><strong class="nw">大門玻璃</strong><span class="nw">建議納入</span><strong class="nw">外出警戒</strong>，<span class="nw">外出時觸發 →</span> <span class="nw">同時推播給</span><span class="nw">屋主（防侵入）。</span><strong class="nw">冰箱</strong><span class="nw">則純情境鈴即可。</span></p>
+          <h5 class="nw" style="margin-top: 18px;">⚠ 靈敏度設定要小心</h5>
+          <p style="font-size: 13.5px; color: var(--ink-faint);"><span class="nw">冰箱壓縮機運轉、</span><span class="nw">樓上腳步、</span><span class="nw">附近大車</span><span class="nw">經過都會</span><span class="nw">產生震動。</span><span class="nw">一定要去設備設定頁</span><strong class="nw">調靈敏度</strong><span class="nw">並設足夠</span><span class="nw">的「觸發回報延遲時間」，</span><span class="nw">不然會狂誤報。</span></p>
         </div>
       </div>
     </div>
 
     <div class="callout" style="margin-top: 40px;">
-      <div class="callout-tag">🎓 課程總結</div>
-      <div class="callout-title">這 10 題的共同點：都是「居家照護」</div>
-      <p>看完這 10 個情境會發現一件事：<strong>幾乎全部都用情境鈴，幾乎全部都不綁安防</strong>。</p>
-      <p>這是因為「居家照護」的本質是<strong>家裡有人需要被照顧</strong>，所以家裡通常有看護 / 配偶在 —— 情境鈴比推播更即時。</p>
-      <p>反過來，如果是「智慧安防」案子（獨居、空屋、商辦），那就會反過來 —— 大量用推播 + 安防模式，情境鈴反而少。</p>
-      <p style="margin-top: 12px; color: var(--ink); font-weight: 600;">→ 賣方案前，先問清楚：「家裡平常有沒有人？」這個答案決定了 80% 的設備配置。</p>
+      <div class="callout-tag nw">🎓 課程總結</div>
+      <div class="callout-title"><span class="nw">這</span> <span class="nw">10 題的共同點：</span><span class="nw">都是「居家照護」</span></div>
+      <p><span class="nw">看完這</span> <span class="nw">10 個情境會發現一件事：</span><strong><span class="nw">幾乎全部都用情境鈴，</span><span class="nw">幾乎全部都不綁安防</span></strong>。</p>
+      <p><span class="nw">這是因為「居家照護」的</span><span class="nw">本質是</span><strong class="nw">家裡有人需要被照顧</strong>，<span class="nw">所以家裡</span><span class="nw">通常有看護 /</span> <span class="nw">配偶在 ——</span> <span class="nw">情境鈴比推播更即時。</span></p>
+      <p><span class="nw">反過來，</span><span class="nw">如果是「智慧安防」</span><span class="nw">案子（獨居、空屋、商辦），</span><span class="nw">那就會反過來 ——</span> <span class="nw">大量用推播 +</span> <span class="nw">安防模式，</span><span class="nw">情境鈴反而少。</span></p>
+      <p style="margin-top: 12px; color: var(--ink); font-weight: 600;">→ <span class="nw">賣方案前，</span><span class="nw">先問清楚：</span><span class="nw">「家裡平常有沒有人？」</span><span class="nw">這個答案</span><span class="nw">決定了</span> <span class="nw">80% 的設備配置。</span></p>
     </div>
   </section>
 
   <!-- ===== 結尾 ===== -->
   <section class="end-section compact">
     <h2 style="font-style: italic;">— Fin —</h2>
-    <p>這份教材涵蓋了 Z-Wave 系統的基礎概念、安防與通知差異，以及 8 種典型居家照護情境。<br>實際安裝前，請務必先到客戶家現場勘察訊號狀態。</p>
-    <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: rgba(255,255,255,0.4); margin-top: 32px;">VISTATEC × IoT TUTORIAL · 2026</div>
+    <p><span class="nw">這份教材涵蓋了</span> Z-Wave <span class="nw">系統的基礎概念、</span><span class="nw">安防與通知差異，以及</span> <span class="nw">8 種典型居家照護情境。</span><br><span class="nw">實際安裝前，</span><span class="nw">請務必先到</span><span class="nw">客戶家現場</span><span class="nw">勘察訊號狀態。</span></p>
+    <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: rgba(255,255,255,0.4); margin-top: 32px;"><span class="nw">VISTATEC × IoT TUTORIAL ·</span> <span class="nw">2026</span></div>
   </section>
 
 </main>
