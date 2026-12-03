@@ -874,6 +874,11 @@ h1, h2, h3, h4, .callout-title, .scenario-title { text-wrap-style: balance; }
 .two-col > *, .scenario-col, .scenario-body > *, .mode-grid > *, .compare-cards > *, .product-grid > *, .quiz-grid > *, .mesh-viz > * { min-width: 0; }
 
 /* 列印優化 */
+/* 小手機：h2 縮一級，讓兩句式標題的每一句都能放進一行 */
+@media (max-width: 420px) {
+  h2 { font-size: 26px; }
+}
+
 @media print {
   .sidebar { display: none; }
   .main { margin-left: 0; }
@@ -953,7 +958,7 @@ h1, h2, h3, h4, .callout-title, .scenario-title { text-wrap-style: balance; }
   <!-- ===== 8 大情境考題 ===== -->
   <section id="scenarios">
     <div class="section-num"><span class="nw">00 / 課前考題 —</span> Pre-Class Quiz</div>
-    <h2 data-lb-ok><span class="nw">十個你必須能</span><br class="lb"><span class="nw">立刻拆解的情境</span></h2>
+    <h2 data-lb-ok><span class="nw">十個你必須能</span><span class="nw">立刻拆解的情境</span></h2>
     <div class="divider"></div>
     <p class="lead">
       <span class="nw">請先看過下面這</span> <span class="nw">10 題。等你看完整份教材後，</span><span class="nw">回到「情境解答」章節</span>
@@ -1044,7 +1049,7 @@ h1, h2, h3, h4, .callout-title, .scenario-title { text-wrap-style: balance; }
   <!-- ===== Gateway 主機 ===== -->
   <section id="gateway">
     <div class="section-num">01.1 / Gateway — <span class="nw">整套系統的大腦</span></div>
-    <h2 data-lb-ok><span class="nw">什麼是</span> <br class="lb"><span class="nw">Gateway 主機？</span></h2>
+    <h2><span class="nw">什麼是</span> <span class="nw">Gateway 主機？</span></h2>
     <div class="divider"></div>
 
     <div class="two-col">
@@ -1092,7 +1097,7 @@ h1, h2, h3, h4, .callout-title, .scenario-title { text-wrap-style: balance; }
   <!-- ===== 設備關係 ===== -->
   <section id="topology">
     <div class="section-num">01.2 / Topology — <span class="nw">設備拓撲</span></div>
-    <h2 data-lb-ok><span class="nw">主機 ↔ 末端設備</span><br class="lb"><span class="nw">的關係</span></h2>
+    <h2><span class="nw">主機 ↔</span> <span class="nw">末端設備的關係</span></h2>
     <div class="divider"></div>
 
     <p class="lead"><span class="nw">整個 Z-Wave</span> <span class="nw">網路只有兩種角色：一個</span> <strong class="nw" style="color: var(--ink); font-weight: 700;">Controller（主機）</strong>，<span class="nw">多個</span> <strong style="color: var(--ink); font-weight: 700;">End <span class="nw">Device（末端設備）</span></strong>。</p>
@@ -1143,7 +1148,7 @@ h1, h2, h3, h4, .callout-title, .scenario-title { text-wrap-style: balance; }
   <!-- ===== Mesh Network ===== -->
   <section id="mesh">
     <div class="section-num">01.3 / <span class="nw">Mesh — 互相幫忙傳訊號</span></div>
-    <h2 data-lb-ok><span class="nw">Mesh Network</span> <br class="lb"><span class="nw">網狀網路</span></h2>
+    <h2><span class="nw">Mesh Network</span> <span class="nw">網狀網路</span></h2>
     <div class="divider"></div>
 
     <p class="lead"><span class="nw">如果只是「主機對所有設備」的</span><span class="nw">星狀結構，</span><span class="nw">那一台磊星</span><span class="nw">主機只能涵蓋約</span> <strong class="nw">30 公尺</strong>。<br><span class="nw">但實際透天厝、</span><span class="nw">長型店面</span><span class="nw">常常超過</span><span class="nw">這個距離 ——</span> <span class="nw">怎麼辦？</span></p>
@@ -1202,7 +1207,7 @@ h1, h2, h3, h4, .callout-title, .scenario-title { text-wrap-style: balance; }
   <!-- ===== Z-Wave vs Zigbee ===== -->
   <section id="zwave-vs-zigbee">
     <div class="section-num">01.4 / Protocol — <span class="nw">為什麼選 Z-Wave</span></div>
-    <h2 data-lb-ok><span class="nw">Z-Wave 與 Zigbee</span> <br class="lb"><span class="nw">的差別</span></h2>
+    <h2><span class="nw">Z-Wave 與</span> <span class="nw">Zigbee 的差別</span></h2>
     <div class="divider"></div>
 
     <p class="lead"><span class="nw">兩個都是</span> <span class="nw">IoT 主流的</span> <span class="nw">Mesh 無線協定。</span><span class="nw">要回答客戶「為什麼不用</span> Zigbee？」<br><span class="nw">記住這張表的</span><span class="nw">差別就夠了。</span></p>
@@ -1262,7 +1267,7 @@ h1, h2, h3, h4, .callout-title, .scenario-title { text-wrap-style: balance; }
   <!-- ===== 安防三模式 ===== -->
   <section id="security-modes">
     <div class="section-num">02.1 / Security <span class="nw">Modes — 三種安防模式</span></div>
-    <h2 data-lb-ok><span class="nw">居家警戒 / 外出警戒</span><br class="lb"><span class="nw">解除警戒</span></h2>
+    <h2 data-lb-ok><span class="nw">居家警戒 /</span> <span class="nw">外出警戒 /</span> <span class="nw">解除警戒</span></h2>
     <div class="divider"></div>
 
     <p class="lead"><span class="nw">磊星</span> <span class="nw">APP 內有三種「安防模式」</span><span class="nw">可以切換。</span><span class="nw">每種模式控制的是</span><strong class="nw" style="color: var(--ink); font-weight: 700;">「哪些感測器要被監控」</strong>。
@@ -1316,7 +1321,7 @@ h1, h2, h3, h4, .callout-title, .scenario-title { text-wrap-style: balance; }
   <!-- ===== 安防 vs 自動化 ===== -->
   <section id="security-vs-auto">
     <div class="section-num">02.2 / Common Mistake — <span class="nw">最常見的觀念混淆</span></div>
-    <h2 data-lb-ok><span class="nw">安防模式 ≠ 自動化</span><br class="lb"><span class="nw">這是兩件事</span></h2>
+    <h2 data-lb-ok><span class="nw">安防模式 ≠ 自動化</span><br><span class="nw">這是兩件事</span></h2>
     <div class="divider"></div>
 
     <p class="lead"><span class="nw">這是新手</span> <span class="nw">90% 會搞錯的觀念。</span><br><span class="nw">請務必把這兩個系統</span><strong class="nw" style="color: var(--accent); font-weight: 700;">當成兩條獨立的軌道</strong><span class="nw">來理解。</span></p>
@@ -1364,7 +1369,7 @@ h1, h2, h3, h4, .callout-title, .scenario-title { text-wrap-style: balance; }
     </div>
 
     <!-- ===== 訊號路徑圖解 ===== -->
-    <h3 data-lb-ok style="margin-top: 60px; padding-bottom: 12px; border-bottom: 2px solid var(--ink);"><span class="nw">▎ 為什麼這兩件事</span> <span class="nw">本質上不同？</span> <span class="nw">— 看訊號走到哪</span></h3>
+    <h3 data-lb-ok style="margin-top: 60px; padding-bottom: 12px; border-bottom: 2px solid var(--ink);"><span class="nw">▎ 為什麼這兩件事</span><span class="nw">本質上不同？</span><span class="nw">— 看訊號走到哪</span></h3>
 
     <p style="margin-top: 20px; max-width: 760px;">
       <span class="nw">很多人會</span><span class="nw">把「通訊協定」</span><span class="nw">（Z-Wave）</span><span class="nw">和「網路通知」</span><span class="nw">（推播）混為一談 ——</span>
@@ -1522,7 +1527,7 @@ h1, h2, h3, h4, .callout-title, .scenario-title { text-wrap-style: balance; }
 
       <div class="concept-card highlight">
         <div class="kicker nw">B · 自動化</div>
-        <h4 data-lb-ok style="color: var(--ok); margin-bottom: 12px;"><span class="nw">訊號只在家裡走，</span> <span class="nw">全程 Z-Wave</span></h4>
+        <h4 data-lb-ok style="color: var(--ok); margin-bottom: 12px;"><span class="nw">訊號只在家裡走，</span><span class="nw">全程 Z-Wave</span></h4>
         <p style="font-size: 14.5px; line-height: 1.7;"><span class="nw">感應器 →</span> <span class="nw">主機 →</span> <span class="nw">控制器（插座 /</span> <span class="nw">警報器 /</span> <span class="nw">情境鈴）→</span> <span class="nw">電器動作。</span><strong class="nw">完全不碰網路</strong>。</p>
         <p style="font-size: 14px; color: var(--ink-faint); margin-top: 10px;"><strong style="color: var(--ok);"><span class="nw">就算路由器壞掉、</span><span class="nw">台灣海纜斷線、</span><span class="nw">Anthropic</span> <span class="nw">倒閉</span></strong><span class="nw"> —— 只要你家還有電，</span><span class="nw">這條規則照樣會跑。</span></p>
       </div>
@@ -1540,7 +1545,7 @@ h1, h2, h3, h4, .callout-title, .scenario-title { text-wrap-style: balance; }
   <!-- ===== 推播 vs 情境鈴 ===== -->
   <section id="push-vs-bell">
     <div class="section-num">02.3 / Notification — <span class="nw">推播與情境鈴的差異</span></div>
-    <h2 data-lb-ok><span class="nw">推播通知</span> <br class="lb"><span class="nw">vs 情境鈴</span></h2>
+    <h2><span class="nw">推播通知</span> <span class="nw">vs 情境鈴</span></h2>
     <div class="divider"></div>
 
     <p class="lead"><span class="nw">這兩種「通知方式」</span><span class="nw">用途完全不同。</span><span class="nw">建議客戶用哪一種，</span><span class="nw">差別很大。</span><br><span class="nw">選錯的話 ——</span> <span class="nw">不是</span><strong class="nw" style="color: var(--accent);">沒人知道事情發生</strong>，<span class="nw">就是</span><strong class="nw" style="color: var(--accent);">通知到不該通知的人</strong>。</p>
@@ -1623,7 +1628,7 @@ h1, h2, h3, h4, .callout-title, .scenario-title { text-wrap-style: balance; }
   <!-- ===== 02.4 設備設定的魔鬼細節 ===== -->
   <section id="settings-detail">
     <div class="section-num">02.4 / Hidden Settings — <span class="nw">大家最常</span><span class="nw">忽略的設定細節</span></div>
-    <h2 data-lb-ok><span class="nw">規則寫好了卻不動？</span> <br class="lb"><span class="nw">八成是「設備設定」</span><span class="nw">沒打開</span></h2>
+    <h2 data-lb-ok><span class="nw">規則寫好了卻不動？</span><br><span class="nw">八成是「設備設定」沒打開</span></h2>
     <div class="divider"></div>
 
     <p class="lead"><span class="nw">這個章節是</span><span class="nw">經驗值最高的部分 ——</span>
@@ -1891,7 +1896,7 @@ h1, h2, h3, h4, .callout-title, .scenario-title { text-wrap-style: balance; }
   </section>
   <section id="products">
     <div class="section-num">03 / Products — <span class="nw">我們會用到的設備</span></div>
-    <h2 data-lb-ok><span class="nw">磊星 Z-Wave</span> <br class="lb"><span class="nw">設備清單</span></h2>
+    <h2><span class="nw">磊星 Z-Wave</span> <span class="nw">設備清單</span></h2>
     <div class="divider"></div>
 
     <p class="lead"><span class="nw">下面是這套</span><span class="nw">課程會用到的</span><span class="nw">全部產品。</span><span class="nw">每個都標註了</span><strong><span class="nw">角色（感測 /</span> <span class="nw">控制 /</span> <span class="nw">通知 /</span> <span class="nw">主機）</span></strong><span class="nw">和關鍵特性。</span></p>
@@ -2063,7 +2068,7 @@ h1, h2, h3, h4, .callout-title, .scenario-title { text-wrap-style: balance; }
   <!-- ===== 情境解答 ===== -->
   <section id="answers">
     <div class="section-num">04 / Answers — <span class="nw">10 大情境配置解答</span></div>
-    <h2 data-lb-ok><span class="nw">把前面 10 題</span><br class="lb"><span class="nw">逐一拆解</span></h2>
+    <h2><span class="nw">把前面 10 題</span><span class="nw">逐一拆解</span></h2>
     <div class="divider"></div>
 
     <p class="lead"><span class="nw">每個情境會說明：</span><strong><span class="nw">① 用什麼設備、②</span> <span class="nw">動作流程、③</span> <span class="nw">用推播還是情境鈴、④</span> <span class="nw">是否綁安防</span></strong>。</p>
